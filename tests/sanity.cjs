@@ -7,7 +7,10 @@ let count=0;
 for(const m of ["male","female"]){
  const list=TRAITS[m], ids=new Set(list.map(x=>x.id));
  check(ids.size===list.length,"duplicate trait IDs");
- for(const x of list)check(RULES.some(d=>(!d.mode||d.mode===m)&&d.grade==="C"&&d.req.length===1&&!d.anyOf&&d.req[0]===x.id),"missing base rule "+x.id);
+ for(const x of list){const base=RULES.filter(d=>(!d.mode||d.mode===m)&&d.req.length===1&&!d.anyOf&&d.req[0]===x.id);check(x.pure?base.length===0:base.some(d=>d.grade==="C"),"invalid base rules "+x.id);}
+ const jobs=list.filter(x=>OCCUPATION_IDS.has(x.id));check(jobs.length===4&&jobs.every(x=>x.group==="employer"),"occupation group");
+ for(const a of jobs)for(const b of jobs)if(a.id!==b.id)check(blocked(b,{picked:new Set([a.id])},list),"occupation conflict");
+ const pureIds=list.filter(x=>x.pure).map(x=>x.id);for(let seed=0;seed<100;seed++){const a=calculate(m,{picked:new Set(pureIds),seed});check(a.active.every(d=>d.req.length>1||d.anyOf),"pure standalone drawback");check(a.cost===list.filter(x=>x.pure).reduce((n,x)=>n+x.cost,0),"pure KARMA");const mixed=calculate(m,{picked:new Set([...pureIds,"salary"]),seed});check(mixed.active.some(d=>d.req.length===1&&d.req[0]==="salary"),"pure KARMA must influence nonpure risk");}
  const titles=new Set(RULES.map(d=>d.title));check(titles.size===RULES.length,"duplicate rule titles");
  for(let seed=0;seed<100;seed++){
   for(const x of list){

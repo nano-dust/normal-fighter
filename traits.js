@@ -427,3 +427,8 @@ const TRUST_TRAITS=[
 EXCLUSIVE_TRAITS.male.push(...TRUST_TRAITS);
 TRAITS.male.push(...TRUST_TRAITS);
 for(const trait of TRUST_TRAITS)KARMA_WEIGHTS.male[trait.id]=trait.cost;
+
+// V8.24: pure advantages consume KARMA without requiring a standalone drawback.
+const PURE_TRAIT_IDS=new Set(["hairfull","skin","beard","hair","shoulder","smile","casual","natural","dress_formal","voice","slim","height"]);
+const OCCUPATION_IDS=new Set(["stable","public","corp","pro"]);
+for(const list of Object.values(TRAITS))for(const trait of list){if(OCCUPATION_IDS.has(trait.id)){trait.group="employer";if(trait.id==="stable")trait.name="일반 정규직";}if(PURE_TRAIT_IDS.has(trait.id))trait.pure=true;}

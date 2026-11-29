@@ -1,4 +1,4 @@
-// V8.15 deterministic hybrid engine.
+// V8.24 deterministic hybrid engine.
 const BUDGET=55;
 const $=id=>document.getElementById(id);
 const hash=s=>{let h=2166136261;for(const ch of s){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)}h^=h>>>16;h=Math.imul(h,0x85ebca6b);h^=h>>>13;return (h^(h>>>16))>>>0};
@@ -9,8 +9,8 @@ function calculate(m,r){
  const list=TRAITS[m],map=new Map(list.map(x=>[x.id,x])),ids=[...r.picked].sort(),cost=ids.reduce((n,id)=>n+map.get(id).cost,0),over=Math.max(0,cost-BUDGET);
  const pool=RULES.filter(d=>(!d.mode||d.mode===m)&&d.req.every(id=>map.has(id))&&(!d.anyOf||d.anyOf.some(id=>map.has(id)))),active=[];
  if(over){
-  let running=0;
-  const order=ids.slice().sort((a,b)=>hash(r.seed+":priority:"+a)-hash(r.seed+":priority:"+b)||a.localeCompare(b));
+  let running=ids.filter(id=>map.get(id).pure).reduce((n,id)=>n+map.get(id).cost,0);
+  const order=ids.filter(id=>!map.get(id).pure).sort((a,b)=>hash(r.seed+":priority:"+a)-hash(r.seed+":priority:"+b)||a.localeCompare(b));
   const compatible=d=>d.req.every(id=>r.picked.has(id))&&(!d.anyOf||d.anyOf.some(id=>r.picked.has(id)))&&!d.ban.some(id=>r.picked.has(id));
   for(const id of order){
    running+=map.get(id).cost;
@@ -39,7 +39,7 @@ function render(){
  $("traits").innerHTML=cats.filter(c=>r.filter==="전체"||c===r.filter).map(c=>'<div class="cat">'+c+'</div>'+list.filter(x=>x.cat===c).map(x=>'<button class="trait '+(r.picked.has(x.id)?"on":"")+'" data-id="'+x.id+'" aria-pressed="'+r.picked.has(x.id)+'" '+(blocked(x,r,list)?"disabled":"")+'><span>'+(r.picked.has(x.id)?"✓ ":blocked(x,r,list)?"⊘ ":"＋ ")+x.name+'</span><span class="price">+'+x.cost+' KARMA</span></button>').join("")).join("");
  $("traits").querySelectorAll("button").forEach(b=>b.onclick=()=>{const x=s.map.get(b.dataset.id);if(blocked(x,r,list))return;r.picked.has(x.id)?r.picked.delete(x.id):r.picked.add(x.id);r.newDefects=newDefectTitles(s.active,calculate(mode,r).active);r.result="";render()});
  $("perks").innerHTML=s.ids.length?s.ids.map(id=>'<span class="chip">'+s.map.get(id).name+'</span>').join(""):'<div class="empty">평범한 이상형을 선택하세요.</div>';
- const defectHtml=s.active.length?s.active.map(d=>'<article class="db rarity-'+d.grade.toLowerCase()+' '+(d.req.length>=3?"combo-secret":(d.req.length===2||d.anyOf)?"combo-synergy":"combo-basic")+(r.newDefects.has(d.title)?" is-new":"")+'"><div class="row meta"><span class="combo-label">'+(d.req.length>=3?"✦ SECRET COMBO":(d.req.length===2||d.anyOf)?"◇ SYNERGY":"BASIC")+'</span><span class="rarity-label">'+rarity[d.grade][0]+'</span></div><h3>'+d.title+(r.newDefects.has(d.title)?' <span class="new-label">NEW</span>':'')+'</h3><p>'+d.detail+'</p><div class="meta">'+[...d.req,...(d.anyOf?d.anyOf.filter(id=>r.picked.has(id)).slice(0,1):[])].map(id=>s.map.get(id).name).join(" + ")+'</div></article>').join(""):'<div class="empty">'+(s.over?"공개 가능한 디버프가 없습니다.":"✓ 공개된 디버프 없음 · 55 KARMA까지 안전합니다.")+'</div>';
+ const defectHtml=s.active.length?s.active.map(d=>'<article class="db rarity-'+d.grade.toLowerCase()+' '+(d.req.length>=3?"combo-secret":(d.req.length===2||d.anyOf)?"combo-synergy":"combo-basic")+(r.newDefects.has(d.title)?" is-new":"")+'"><div class="row meta"><span class="combo-label">'+(d.req.length>=3?"✦ SECRET COMBO":(d.req.length===2||d.anyOf)?"◇ SYNERGY":"BASIC")+'</span><span class="rarity-label">'+rarity[d.grade][0]+'</span></div><h3>'+d.title+(r.newDefects.has(d.title)?' <span class="new-label">NEW</span>':'')+'</h3><p>'+d.detail+'</p><div class="meta">'+[...d.req,...(d.anyOf?d.anyOf.filter(id=>r.picked.has(id)).slice(0,1):[])].map(id=>s.map.get(id).name).join(" + ")+'</div></article>').join(""):'<div class="empty">'+(s.over?"현재 조합에서 공개할 디버프는 없습니다. 순수 장점도 KARMA는 소비합니다.":"✓ 공개된 디버프 없음 · 55 KARMA까지 안전합니다.")+'</div>';
  const defects=$("defects"); if(defects.dataset.rendered!==defectHtml){defects.innerHTML=defectHtml;defects.dataset.rendered=defectHtml}
  const finish=$("finish"),label=s.over?"그래도 만나겠습니다":"만나겠습니다"; const labelNode=$("finish-label"); if(labelNode.textContent!==label)labelNode.textContent=label; labelNode.dataset.text=label; finish.dataset.glitch=String(karmaLevel(s.cost));$("finish").disabled=!s.ids.length;$("result").innerHTML=r.result;
  $("stats").textContent="희망 조건 "+list.length+"종 · 기본 디버프 "+s.pool.filter(d=>d.req.length===1&&!d.anyOf).length+"종 · 조합 디버프 "+s.pool.filter(d=>(d.req.length>1||d.anyOf)).length+"종";
