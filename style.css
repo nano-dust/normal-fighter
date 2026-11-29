@@ -128,3 +128,27 @@
 @media(max-width:600px){.trauma-mode .trauma-whisper{width:60vw;max-width:60vw;font-size:clamp(16px,4.2vw,22px)}}
 @media(max-height:480px){.trauma-whisper{font-size:16px;line-height:1.25}.trauma-surcharge{margin-top:0}}
 @media(prefers-reduced-motion:reduce){.trauma-mode .trauma-whisper:first-child,.trauma-mode .trauma-whisper:last-child{animation:none;transform:translateX(-50%);opacity:1;left:50%;width:88vw;max-width:88vw}.trauma-mode .trauma-whisper:first-child{top:15%}.trauma-mode .trauma-whisper:last-child{top:70%}}
+
+/* V8.29: keep the second whisper on one line, including narrow screens. */
+#trauma-veil .trauma-whisper:last-child{width:max-content;max-width:none;white-space:nowrap;text-wrap:nowrap;font-size:clamp(10px,3.65vw,30px);overflow-wrap:normal}
+#trauma-veil .trauma-whisper:last-child .trauma-surcharge{white-space:nowrap}
+@keyframes trauma-roam-b{
+0%,12%{opacity:0;left:54%;top:70%}
+15%{opacity:1;left:53%;top:68%}
+21%{opacity:1;left:49%;top:64%}
+24%{opacity:0;left:46%;top:62%}
+37%{opacity:0;left:44%;top:37%}
+40%{opacity:1;left:45%;top:39%}
+46%{opacity:1;left:49%;top:44%}
+49%{opacity:0;left:52%;top:46%}
+62%{opacity:0;left:49%;top:55%}
+65%{opacity:1;left:50%;top:54%}
+71%{opacity:1;left:54%;top:51%}
+74%{opacity:0;left:56%;top:49%}
+87%{opacity:0;left:44%;top:12%}
+90%{opacity:1;left:46%;top:14%}
+96%{opacity:1;left:50%;top:19%}
+99%{opacity:0;left:53%;top:21%}
+100%{opacity:0;left:54%;top:70%}
+}
+@media(min-width:700px){#trauma-veil .trauma-whisper:last-child{font-size:clamp(20px,2.65vw,30px)}}

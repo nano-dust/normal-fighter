@@ -1,4 +1,4 @@
-// V8.24: pure trait cleanup and occupation compatibility.
+// V8.29: refine direct emotional expression tradeoffs.
 const RULES=[
   {
     "req": [
@@ -3310,7 +3310,7 @@ const RULES=[
       "state_hurt"
     ],
     "title": "눈치 게임 서비스 종료",
-    "detail": "서운한 일이 있으면 바로 말해 준다. 덕분에 갈등을 미룰 수 없어 분위기 좋은 식사 도중에도 잠깐 대화를 해야 한다.",
+    "detail": "서운한 이유를 숨기지 않고 바로 이야기한다. 다만 둘만 있을 때 이야기하자고 예고하는 편이라, 남자친구는 데이트가 끝날 때까지 무슨 이야기일지 신경 쓰인다.",
     "grade": "C",
     "ban": []
   },
@@ -3319,10 +3319,12 @@ const RULES=[
     "req": [
       "state_hurt"
     ],
-    "title": "개선 사항은 구체적으로",
-    "detail": "어떤 말이 왜 서운했는지 명확하게 설명해 준다. 막연히 미안하다고 하면 무엇을 이해했는지 다시 확인한다.",
+    "title": "연애 중 실시간 피드백",
+    "detail": "사소한 불만까지 그 자리에서 이야기한다. 즐거운 데이트 중에도 개선할 점이 발견되면 분위기와 관계없이 대화를 시작한다.",
     "grade": "R",
-    "ban": []
+    "ban": [
+      "not_touchy"
+    ]
   },
   {
     "mode": "female",
