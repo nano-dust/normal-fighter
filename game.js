@@ -1,4 +1,4 @@
-// V8.14 deterministic hybrid engine.
+// V8.15 deterministic hybrid engine.
 const BUDGET=55;
 const $=id=>document.getElementById(id);
 const hash=s=>{let h=2166136261;for(const ch of s){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)}h^=h>>>16;h=Math.imul(h,0x85ebca6b);h^=h>>>13;return (h^(h>>>16))>>>0};
