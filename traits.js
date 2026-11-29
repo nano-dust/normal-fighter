@@ -301,3 +301,66 @@ const EXCLUSIVE_TRAITS={
   ]
 };
 for(const [m,list] of Object.entries(EXCLUSIVE_TRAITS)){TRAITS[m].push(...list);for(const trait of list)KARMA_WEIGHTS[m][trait.id]=trait.cost;}
+
+// V8.22: female relationship and emotional communication expansion.
+const EMOTIONAL_TRAITS=[
+  {
+    "id": "not_touchy",
+    "name": "사소한 일에 서운해하지 않음",
+    "cost": 12,
+    "cat": "성격",
+    "group": ""
+  },
+  {
+    "id": "mood_manners",
+    "name": "기분이 태도가 되지 않음",
+    "cost": 15,
+    "cat": "성격",
+    "group": ""
+  },
+  {
+    "id": "no_whine",
+    "name": "징징거리거나 투정 부리지 않음",
+    "cost": 10,
+    "cat": "성격",
+    "group": ""
+  },
+  {
+    "id": "state_hurt",
+    "name": "서운한 점을 직접 말함",
+    "cost": 12,
+    "cat": "관계",
+    "group": ""
+  },
+  {
+    "id": "steady_mood",
+    "name": "감정 기복이 적음",
+    "cost": 14,
+    "cat": "성격",
+    "group": ""
+  },
+  {
+    "id": "no_old_fights",
+    "name": "싸울 때 과거 일을 꺼내지 않음",
+    "cost": 10,
+    "cat": "관계",
+    "group": ""
+  },
+  {
+    "id": "no_reassure",
+    "name": "애정 확인을 반복해서 요구하지 않음",
+    "cost": 10,
+    "cat": "관계",
+    "group": ""
+  },
+  {
+    "id": "no_silent",
+    "name": "삐져서 연락을 끊지 않음",
+    "cost": 12,
+    "cat": "관계",
+    "group": ""
+  }
+];
+EXCLUSIVE_TRAITS.female.push(...EMOTIONAL_TRAITS);
+TRAITS.female.push(...EMOTIONAL_TRAITS);
+for(const trait of EMOTIONAL_TRAITS)KARMA_WEIGHTS.female[trait.id]=trait.cost;

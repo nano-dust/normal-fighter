@@ -1,4 +1,4 @@
-// V8.21: revise female family trait and linked debuffs.
+// V8.22: emotional communication expansion and compatibility audit.
 const RULES=[
   {
     "req": [
@@ -45,7 +45,8 @@ const RULES=[
     "grade": "C",
     "ban": [
       "contact",
-      "free"
+      "free",
+      "no_reassure"
     ]
   },
   {
@@ -91,7 +92,10 @@ const RULES=[
     "title": "연애 감정일기 공유",
     "detail": "하루 동안 서운했던 일을 취침 전 30분간 낭독한다.",
     "grade": "R",
-    "ban": []
+    "ban": [
+      "not_touchy",
+      "no_old_fights"
+    ]
   },
   {
     "req": [
@@ -280,7 +284,9 @@ const RULES=[
     "title": "싸움도 예능",
     "detail": "진지한 갈등을 효과음과 상황극으로 넘긴다.",
     "grade": "R",
-    "ban": []
+    "ban": [
+      "state_hurt"
+    ]
   },
   {
     "req": [
@@ -298,7 +304,9 @@ const RULES=[
     "title": "내부 검토 3영업일",
     "detail": "감정이 정리될 때까지 갈등 대화를 보류한다.",
     "grade": "R",
-    "ban": []
+    "ban": [
+      "no_silent"
+    ]
   },
   {
     "req": [
@@ -780,7 +788,8 @@ const RULES=[
     "detail": "본인도 휴가 때 하루씩 소식이 없다.",
     "grade": "R",
     "ban": [
-      "reply"
+      "reply",
+      "no_silent"
     ]
   },
   {
@@ -1185,7 +1194,9 @@ const RULES=[
     "detail": "부탁을 거절하면 애정이 식었다고 받아들인다.",
     "grade": "R",
     "ban": [
-      "free"
+      "free",
+      "not_touchy",
+      "no_reassure"
     ]
   },
   {
@@ -1197,7 +1208,8 @@ const RULES=[
     "grade": "R",
     "ban": [
       "contact",
-      "free"
+      "free",
+      "no_reassure"
     ]
   },
   {
@@ -1272,7 +1284,9 @@ const RULES=[
     "title": "공개 사과문 요청",
     "detail": "둘만의 갈등인데 SNS에서 사과해야 풀리는 스타일이다.",
     "grade": "E",
-    "ban": []
+    "ban": [
+      "state_hurt"
+    ]
   },
   {
     "req": [
@@ -1283,7 +1297,9 @@ const RULES=[
     "title": "커플 갈등 시즌 2",
     "detail": "첫 싸움 콘텐츠의 반응이 좋아 후속편을 제작 중이다.",
     "grade": "E",
-    "ban": []
+    "ban": [
+      "mood_manners"
+    ]
   },
   {
     "req": [
@@ -1590,7 +1606,8 @@ const RULES=[
     "grade": "R",
     "ban": [
       "contact",
-      "free"
+      "free",
+      "no_reassure"
     ]
   },
   {
@@ -1694,7 +1711,9 @@ const RULES=[
     "ban": [
       "independent",
       "free",
-      "contact"
+      "contact",
+      "no_whine",
+      "no_reassure"
     ]
   },
   {
@@ -1818,7 +1837,9 @@ const RULES=[
     "title": "공식 입장문 배포",
     "detail": "사과문을 먼저 게시하고 당사자에게 링크를 보낸다.",
     "grade": "E",
-    "ban": []
+    "ban": [
+      "state_hurt"
+    ]
   },
   {
     "req": [
@@ -1951,7 +1972,9 @@ const RULES=[
     "title": "기분 상태 전광판",
     "detail": "감정 변화를 메신저 상태 메시지로 계속 갱신한다.",
     "grade": "C",
-    "ban": []
+    "ban": [
+      "mood_manners"
+    ]
   },
   {
     "req": [
@@ -2251,7 +2274,8 @@ const RULES=[
       "many",
       "independent",
       "free",
-      "contact"
+      "contact",
+      "no_reassure"
     ]
   },
   {
@@ -3440,7 +3464,10 @@ const RULES=[
     "title": "기념일 실기시험",
     "detail": "기념일마다 원하는 선물과 데이트 코스를 구체적으로 전달한다. 하지만 그대로 준비하면 시켜서 한 일이라며 인정하지 않고, 그 이상의 준비를 못 하면 애정이 부족하다고 판단한다.",
     "grade": "L",
-    "ban": []
+    "ban": [
+      "not_touchy",
+      "no_reassure"
+    ]
   },
   {
     "mode": "female",
@@ -3544,6 +3571,259 @@ const RULES=[
     "title": "같은 방 다른 게임",
     "detail": "게임을 즐기고 상대 취미도 존중하지만 선호하는 게임이 달라 함께 플레이하기보다 각자의 게임을 하는 날이 많다.",
     "grade": "C",
+    "ban": []
+  },
+  {
+    "mode": "female",
+    "req": [
+      "not_touchy"
+    ],
+    "title": "기념일 오차 허용 범위",
+    "detail": "기념일을 하루 늦게 챙겨도 정말 괜찮다고 한다. 정작 내가 작은 일에도 의미를 부여하는 편이라면 둘의 연애 온도 차이가 느껴진다.",
+    "grade": "C",
+    "ban": []
+  },
+  {
+    "mode": "female",
+    "req": [
+      "not_touchy"
+    ],
+    "title": "호의의 기준선",
+    "detail": "작은 실수에 관대한 만큼 상대도 그래야 한다고 생각해, 내가 서운함을 표현하면 그 정도는 넘어갈 수 있지 않냐고 묻는다.",
+    "grade": "R",
+    "ban": []
+  },
+  {
+    "mode": "female",
+    "req": [
+      "mood_manners"
+    ],
+    "title": "평상시와 동일합니다",
+    "detail": "힘든 날에도 평소와 똑같이 대한다. 내가 위로해 주고 싶어도 언제 힘든지 알아차리기 어렵다.",
+    "grade": "C",
+    "ban": []
+  },
+  {
+    "mode": "female",
+    "req": [
+      "mood_manners"
+    ],
+    "title": "기분 전환은 각자",
+    "detail": "본인은 기분이 나빠도 상대에게 화풀이하지 않는다. 내가 힘든 날 조금 더 다정한 대우를 기대하면 감정 관리는 각자의 몫이라고 말한다.",
+    "grade": "R",
+    "ban": []
+  },
+  {
+    "mode": "female",
+    "req": [
+      "no_whine"
+    ],
+    "title": "도움 요청 생략",
+    "detail": "무거운 짐도 혼자 들고 힘든 일도 스스로 해결한다. 챙겨 주고 싶었던 나는 일이 끝난 뒤에야 알게 된다.",
+    "grade": "C",
+    "ban": []
+  },
+  {
+    "mode": "female",
+    "req": [
+      "no_whine"
+    ],
+    "title": "하소연 접수 제한",
+    "detail": "힘든 일이 생겨도 불평하기보다 해결책을 찾는다. 내가 해결책 없이 푸념만 하면 무엇을 해 주면 되냐고 되묻는다.",
+    "grade": "R",
+    "ban": []
+  },
+  {
+    "mode": "female",
+    "req": [
+      "state_hurt"
+    ],
+    "title": "눈치 게임 서비스 종료",
+    "detail": "서운한 일이 있으면 바로 말해 준다. 덕분에 갈등을 미룰 수 없어 분위기 좋은 식사 도중에도 잠깐 대화를 해야 한다.",
+    "grade": "C",
+    "ban": []
+  },
+  {
+    "mode": "female",
+    "req": [
+      "state_hurt"
+    ],
+    "title": "개선 사항은 구체적으로",
+    "detail": "어떤 말이 왜 서운했는지 명확하게 설명해 준다. 막연히 미안하다고 하면 무엇을 이해했는지 다시 확인한다.",
+    "grade": "R",
+    "ban": []
+  },
+  {
+    "mode": "female",
+    "req": [
+      "steady_mood"
+    ],
+    "title": "감동의 진폭 차이",
+    "detail": "기분이 크게 오르내리지 않아 큰 이벤트를 준비해도 반응은 잔잔하다. 내가 기대한 극적인 리액션은 나오지 않는다.",
+    "grade": "C",
+    "ban": []
+  },
+  {
+    "mode": "female",
+    "req": [
+      "steady_mood"
+    ],
+    "title": "설렘의 기준 불일치",
+    "detail": "꾸준하고 안정적인 관계를 편하게 여긴다. 연애 초반처럼 자주 깜짝 이벤트를 하고 싶어 하는 상대와 원하는 연애의 리듬이 다르다.",
+    "grade": "R",
+    "ban": []
+  },
+  {
+    "mode": "female",
+    "req": [
+      "no_old_fights"
+    ],
+    "title": "지난 회차 재방송 불가",
+    "detail": "이미 서로 합의하고 끝낸 일은 다시 언급하지 않는다. 예전 사건까지 연결해서 설명하고 싶은 나는 현재 문제부터 정리해야 한다.",
+    "grade": "C",
+    "ban": []
+  },
+  {
+    "mode": "female",
+    "req": [
+      "no_old_fights"
+    ],
+    "title": "합의 이후 재협상",
+    "detail": "한번 화해하고 끝낸 일은 해결된 것으로 여긴다. 뒤늦게 마음이 바뀌어 다시 논의하고 싶을 때는 왜 합의를 바꾸려는지부터 설명해야 한다.",
+    "grade": "R",
+    "ban": []
+  },
+  {
+    "mode": "female",
+    "req": [
+      "no_reassure"
+    ],
+    "title": "사랑 확인 버튼 비활성화",
+    "detail": "사랑하는지 굳이 묻지 않아 편하지만 내가 먼저 애정 확인을 받고 싶을 때도 당연히 알고 있지 않냐는 대답이 돌아온다.",
+    "grade": "C",
+    "ban": []
+  },
+  {
+    "mode": "female",
+    "req": [
+      "no_reassure"
+    ],
+    "title": "안정적인데 조금 심심함",
+    "detail": "서로의 마음을 믿는다는 전제에서 연애한다. 하루에도 몇 번씩 애정을 확인하는 달달한 대화는 기대하기 어렵다.",
+    "grade": "R",
+    "ban": []
+  },
+  {
+    "mode": "female",
+    "req": [
+      "no_silent"
+    ],
+    "title": "싸워도 정상 영업",
+    "detail": "싸운 뒤에도 약속이나 필요한 연락은 평소처럼 한다. 아직 어색한 나는 내일 분리수거 이야기부터 답해야 한다.",
+    "grade": "C",
+    "ban": []
+  },
+  {
+    "mode": "female",
+    "req": [
+      "no_silent"
+    ],
+    "title": "대화 종료 시각 협상",
+    "detail": "갈등 중에도 연락을 이어가며 해결하려 한다. 내가 혼자 생각할 시간이 필요할 때는 언제 다시 이야기할지 먼저 정해야 한다.",
+    "grade": "R",
+    "ban": []
+  },
+  {
+    "mode": "female",
+    "req": [
+      "not_touchy",
+      "mood_manners"
+    ],
+    "title": "괜찮음의 적용 범위",
+    "detail": "본인은 사소한 일로 서운해하지도 않고 기분 나쁜 티를 내지도 않는다. 내가 똑같은 일로 기분이 상하면 서로 기대하는 배려의 수준을 처음부터 설명해야 한다.",
+    "grade": "R",
+    "ban": []
+  },
+  {
+    "mode": "female",
+    "req": [
+      "no_whine",
+      "independent"
+    ],
+    "title": "남친 출동 사유 없음",
+    "detail": "혼자서 웬만한 일을 해결하고 도움을 먼저 청하지 않는다. 내가 함께 해결하고 싶었던 문제도 이미 끝난 뒤라 연애에서 필요한 사람이라는 느낌을 받기 어렵다.",
+    "grade": "C",
+    "ban": []
+  },
+  {
+    "mode": "female",
+    "req": [
+      "state_hurt",
+      "honest"
+    ],
+    "title": "서운함 실시간 패치노트",
+    "detail": "기분이 상한 이유와 개선했으면 하는 점을 즉시 알려 준다. 눈치 볼 일은 없지만 내가 잘못했다고 생각하지 않는 사안도 매번 진지하게 협의해야 한다.",
+    "grade": "R",
+    "ban": []
+  },
+  {
+    "mode": "female",
+    "req": [
+      "steady_mood",
+      "no_reassure"
+    ],
+    "title": "연애 온도 정속 주행",
+    "detail": "크게 싸울 일도, 사랑을 시험할 일도 없다. 다만 내가 관계에 설렘을 더하고 싶어도 상대는 지금 그대로 충분히 행복하다고 한다.",
+    "grade": "C",
+    "ban": []
+  },
+  {
+    "mode": "female",
+    "req": [
+      "no_old_fights",
+      "no_silent"
+    ],
+    "title": "화해 후 정상 운영",
+    "detail": "지난 일은 끝났고 연락도 정상적으로 한다. 내가 아직 감정을 추스르지 못했는데 다음 데이트 예약 링크가 도착한다.",
+    "grade": "C",
+    "ban": []
+  },
+  {
+    "mode": "female",
+    "req": [
+      "state_hurt",
+      "no_old_fights",
+      "no_silent"
+    ],
+    "title": "갈등 당일 종결 원칙",
+    "detail": "서운한 점은 명확히 말하고 연락도 끊지 않으며 끝난 일은 다시 꺼내지 않는다. 그래서 갈등을 겪을 때마다 당일에 합의하길 원한다. 상대가 생각할 시간을 요청해도 문제를 남겨 두는 것은 받아들이기 어렵다고 한다.",
+    "grade": "E",
+    "ban": []
+  },
+  {
+    "mode": "female",
+    "req": [
+      "mood_manners",
+      "no_whine",
+      "independent"
+    ],
+    "title": "도움 필요 없음, 통보 완료",
+    "detail": "힘든 일을 혼자 처리하고 감정을 상대에게 쏟지 않는다. 중요한 이직이나 거주지 변경도 부담을 주고 싶지 않다며 혼자 정리한 뒤 통보해, 연인이 공동으로 결정할 기회가 사라진다.",
+    "grade": "E",
+    "ban": [
+      "free"
+    ]
+  },
+  {
+    "mode": "female",
+    "req": [
+      "not_touchy",
+      "steady_mood",
+      "no_reassure"
+    ],
+    "title": "연애의 평온함, 쌍방 의무",
+    "detail": "사소한 일에 서운해하지 않고 감정도 안정적이며 애정 확인을 요구하지 않는다. 본인이 제공하는 평온함을 상대에게도 똑같이 기대해 반복되는 위로 요청은 관계의 불균형으로 판단한다.",
+    "grade": "E",
     "ban": []
   }
 ];
