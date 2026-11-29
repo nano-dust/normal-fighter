@@ -57,3 +57,19 @@
 .db .new-label{display:inline-block;vertical-align:middle;margin-left:4px;padding:1px 5px;border:1px solid currentColor;border-radius:4px;color:#ffd700;background:#ffd70012;text-shadow:0 0 6px #ffd70055;font-size:9px;font-weight:950;letter-spacing:.7px;line-height:1.5;white-space:nowrap}
 @keyframes debuff-reveal{0%{box-shadow:0 0 0 1px var(--grade),0 0 0 0 transparent}35%{box-shadow:0 0 0 2px var(--grade),0 0 17px -2px var(--grade)}100%{box-shadow:0 0 0 1px var(--grade),0 0 13px -5px var(--grade)}}
 @media(prefers-reduced-motion:reduce){.db.is-new{animation:none}}
+
+/* V8.25: decorative horror Easter egg, independent of game mechanics. */
+#trauma-veil{position:fixed;inset:0;z-index:20;overflow:hidden;pointer-events:none;visibility:hidden;opacity:0;transition:opacity .85s ease,visibility 0s linear .85s}
+#trauma-veil::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 35%,#17000666 75%,#260009bb 100%),repeating-linear-gradient(0deg,transparent 0px,transparent 4px,#22000714 5px);pointer-events:none}
+.trauma-mode #trauma-veil{visibility:visible;opacity:1;transition:opacity .85s ease}
+.trauma-mode{background:#170e15}
+.trauma-mode main{filter:saturate(.53);transition:filter .9s ease}
+.trauma-mode .hud,.trauma-mode .panel{border-color:#66404b;background:#241b25}
+.trauma-mode #traits [data-id="looks"].on{border-color:#c26676;box-shadow:inset 0 0 16px #9b243c50,0 0 12px #9b243c30}
+.trauma-whisper{position:absolute;max-width:88vw;color:#e3a8b2;font-size:clamp(14px,2.9vw,27px);font-weight:800;line-height:1.65;letter-spacing:.03em;text-shadow:0 1px 5px #100008,0 0 14px #8e253c;opacity:0;overflow-wrap:keep-all}
+.trauma-whisper:first-child{top:19%;left:6%;animation:trauma-drift-a 13s ease-in-out infinite paused}
+.trauma-whisper:last-child{top:71%;right:6%;text-align:right;animation:trauma-drift-b 17s ease-in-out infinite paused}
+.trauma-mode .trauma-whisper{animation-play-state:running}
+@keyframes trauma-drift-a{0%,100%{opacity:.22;transform:translate(0,0) rotate(-1deg)}30%{opacity:.63;transform:translate(2vw,3vh) rotate(.5deg)}65%{opacity:.38;transform:translate(-1vw,7vh) rotate(-.5deg)}}
+@keyframes trauma-drift-b{0%,100%{opacity:.4;transform:translate(0,0) rotate(.6deg)}40%{opacity:.65;transform:translate(-3vw,-5vh) rotate(-.7deg);text-shadow:1px 0 #741b39,-1px 0 #43505d,0 0 12px #8e253c}75%{opacity:.25;transform:translate(1vw,-9vh) rotate(.3deg)}}
+@media(prefers-reduced-motion:reduce){#trauma-veil,.trauma-mode main{transition:none}.trauma-mode .trauma-whisper{animation:none;opacity:.55;transform:none}}

@@ -26,8 +26,10 @@ function newDefectTitles(before,after){const old=new Set(before.map(d=>d.title))
 function blocked(x,r,list){return !r.picked.has(x.id)&&!!x.group&&list.some(y=>y.group===x.group&&r.picked.has(y.id))}
 function karmaLevel(cost){return cost<=55?0:cost<=80?1:cost<=110?2:cost<=150?3:4}
 function karmaMessage(cost){return cost<=55?"아직 감당할 수 있는 욕심입니다.":cost<=80?"업보가 쌓이기 시작합니다.":cost<=110?"모든 선택에는 대가가 따릅니다.":cost<=150?"우주는 공평합니다.":"신도 이런 배우자는 창조하지 못했습니다."}
+function traumaMode(m,r){return m==="female"&&r.picked.has("looks")}
 function render(){
  const r=rounds[mode],list=TRAITS[mode],s=calculate(mode,r),cats=[...new Set(list.map(x=>x.cat))];
+ document.documentElement.classList.toggle("trauma-mode",traumaMode(mode,r));
  document.documentElement.style.setProperty("--accent",mode==="male"?"#ff789d":"#62dce7");
  $("male").classList.toggle("on",mode==="male");$("female").classList.toggle("on",mode==="female");
  $("cost").textContent=s.cost;$("cost").style.color=s.over?"#ff91a5":"#f1f4f6";$("count").textContent=s.active.length;

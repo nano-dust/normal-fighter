@@ -4,6 +4,10 @@ for(const file of ["traits.js","debuffs.js","game.js"])vm.runInContext(fs.readFi
 vm.runInContext(`
 function check(ok,label){if(!ok)throw new Error(label);}
 let count=0;
+check(traumaMode("female",{picked:new Set(["looks"])}),"female looks activates effect");
+check(!traumaMode("male",{picked:new Set(["looks"])}),"male excluded");
+check(!traumaMode("female",fresh()),"reset clears effect");
+check(!traumaMode("female",{picked:new Set(["natural"])}),"other appearance excluded");
 for(const m of ["male","female"]){
  const list=TRAITS[m], ids=new Set(list.map(x=>x.id));
  check(ids.size===list.length,"duplicate trait IDs");
