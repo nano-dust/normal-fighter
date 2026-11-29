@@ -76,3 +76,41 @@
 
 /* V8.26: visible surcharge while the Easter egg is active. */
 #karma-boost{color:#ec9eab;font-size:11px;font-weight:800}#karma-boost[hidden]{display:none}.trauma-surcharge{display:block;font-size:.63em;letter-spacing:.05em;margin-top:.35em}
+
+/* V8.27: readable wandering whispers; relocate only while invisible. */
+.trauma-whisper{left:50%;right:auto;width:max-content;max-width:88vw;text-align:center;color:#ffe4e8;font-size:clamp(17px,3.5vw,30px);font-weight:900;letter-spacing:-.025em;line-height:1.45;text-wrap:balance;overflow-wrap:normal;text-shadow:0 2px 3px #100008,0 -1px 3px #100008,2px 0 3px #100008,-2px 0 3px #100008,0 0 9px #5f122b,0 0 22px #6c142d;will-change:transform,opacity}
+.trauma-whisper:first-child{left:50%;top:12%;animation:none}
+.trauma-whisper:last-child{left:50%;right:auto;top:12%;text-align:center;animation:none}
+.trauma-mode .trauma-whisper:first-child{animation:trauma-wander-a 24s linear infinite}
+.trauma-mode .trauma-whisper:last-child{animation:trauma-wander-b 24s linear infinite}
+.trauma-surcharge{font-size:.72em;color:#ffd0d9}
+@keyframes trauma-wander-a{
+  0%{opacity:0;transform:translate(-50%,0)}
+  3%,13%{opacity:1;transform:translate(-50%,3vh)}
+  17%{opacity:0;transform:translate(-50%,6vh)}
+  24%{opacity:0;transform:translate(-50%,38vh)}
+  28%,38%{opacity:1;transform:translate(-50%,41vh)}
+  42%{opacity:0;transform:translate(-50%,44vh)}
+  49%{opacity:0;transform:translate(-50%,61vh)}
+  53%,63%{opacity:1;transform:translate(-50%,64vh)}
+  67%{opacity:0;transform:translate(-50%,67vh)}
+  74%{opacity:0;transform:translate(-50%,22vh)}
+  78%,88%{opacity:1;transform:translate(-50%,25vh)}
+  92%,100%{opacity:0;transform:translate(-50%,28vh)}
+}
+@keyframes trauma-wander-b{
+  0%,12%{opacity:0;transform:translate(-50%,53vh)}
+  16%,23%{opacity:1;transform:translate(-50%,56vh)}
+  27%{opacity:0;transform:translate(-50%,59vh)}
+  37%{opacity:0;transform:translate(-50%,10vh)}
+  41%,48%{opacity:1;transform:translate(-50%,13vh)}
+  52%{opacity:0;transform:translate(-50%,16vh)}
+  62%{opacity:0;transform:translate(-50%,34vh)}
+  66%,73%{opacity:1;transform:translate(-50%,37vh)}
+  77%{opacity:0;transform:translate(-50%,40vh)}
+  87%{opacity:0;transform:translate(-50%,57vh)}
+  91%,96%{opacity:1;transform:translate(-50%,60vh)}
+  100%{opacity:0;transform:translate(-50%,63vh)}
+}
+@media(max-height:480px){.trauma-whisper{font-size:16px;line-height:1.25}.trauma-surcharge{margin-top:0}}
+@media(prefers-reduced-motion:reduce){.trauma-mode .trauma-whisper:first-child,.trauma-mode .trauma-whisper:last-child{animation:none;transform:translateX(-50%);opacity:1}.trauma-mode .trauma-whisper:first-child{top:15%}.trauma-mode .trauma-whisper:last-child{top:70%}}
