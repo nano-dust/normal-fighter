@@ -1,0 +1,51 @@
+// V8.1 deterministic hybrid engine.
+const BUDGET=55;
+const $=id=>document.getElementById(id);
+const hash=s=>{let h=2166136261;for(const ch of s){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)}h^=h>>>16;h=Math.imul(h,0x85ebca6b);h^=h>>>13;return (h^(h>>>16))>>>0};
+const rarity={C:["COMMON",1],R:["RARE",2],E:["EPIC",4],L:["LEGENDARY",7]};
+const fresh=()=>({picked:new Set(),seed:Math.floor(Math.random()*4294967296),filter:"전체",result:""});
+let mode="male",rounds={male:fresh(),female:fresh()};
+function calculate(m,r){
+ const list=TRAITS[m],map=new Map(list.map(x=>[x.id,x])),ids=[...r.picked].sort(),cost=ids.reduce((n,id)=>n+map.get(id).cost,0),over=Math.max(0,cost-BUDGET);
+ const pool=RULES.filter(d=>d.req.every(id=>map.has(id))),active=[];
+ if(over){
+  let running=0;
+  const order=ids.slice().sort((a,b)=>hash(r.seed+":priority:"+a)-hash(r.seed+":priority:"+b)||a.localeCompare(b));
+  const compatible=d=>d.req.every(id=>r.picked.has(id))&&!d.ban.some(id=>r.picked.has(id));
+  for(const id of order){
+   running+=map.get(id).cost;
+   if(running<=BUDGET)continue;
+   const choices=pool.filter(d=>d.req.length===1&&d.req[0]===id&&compatible(d)).sort((a,b)=>hash(r.seed+":risk:"+a.title)-hash(r.seed+":risk:"+b.title)||a.title.localeCompare(b.title));
+   active.push(...choices.slice(0,running>100&&map.get(id).cost>=25?2:1));
+  }
+  for(const d of pool)if(d.req.length>1&&compatible(d)&&over>=(d.req.length>=3?16:1)+hash(r.seed+":combo:"+d.title)%15)active.push(d);
+ }
+ return {map,ids,cost,over,active:[...new Map(active.map(d=>[d.title,d])).values()],pool};
+}
+function blocked(x,r,list){return !r.picked.has(x.id)&&!!x.group&&list.some(y=>y.group===x.group&&r.picked.has(y.id))}
+function render(){
+ const r=rounds[mode],list=TRAITS[mode],s=calculate(mode,r),cats=[...new Set(list.map(x=>x.cat))];
+ document.documentElement.style.setProperty("--accent",mode==="male"?"#ff789d":"#62dce7");
+ $("male").classList.toggle("on",mode==="male");$("female").classList.toggle("on",mode==="female");
+ $("cost").textContent=s.cost;$("cost").style.color=s.over?"#ff91a5":"#f1f4f6";$("count").textContent=s.active.length;
+ $("fill").style.width=Math.min(100,s.cost/BUDGET*100)+"%";$("fill").style.background=s.over?"#ff6884":s.cost>=45?"#edbf76":"#70d5a5";
+ const basic=s.active.filter(d=>d.req.length===1).length;
+ $("status").textContent=s.over?"예산 "+s.over+" COST 초과 · 기본 "+basic+"개 + 특수 조합 "+(s.active.length-basic)+"개":"잔여 "+(BUDGET-s.cost)+" COST · 디버프 없음";
+ $("filters").innerHTML=["전체",...cats].map(c=>'<button class="'+(c===r.filter?"on":"")+'" data-cat="'+c+'">'+c+'</button>').join("");
+ $("filters").querySelectorAll("button").forEach(b=>b.onclick=()=>{r.filter=b.dataset.cat;render();$("traits").scrollTop=0});
+ const scroll=$("traits").scrollTop;
+ $("traits").innerHTML=cats.filter(c=>r.filter==="전체"||c===r.filter).map(c=>'<div class="cat">'+c+'</div>'+list.filter(x=>x.cat===c).map(x=>'<button class="trait '+(r.picked.has(x.id)?"on":"")+'" data-id="'+x.id+'" aria-pressed="'+r.picked.has(x.id)+'" '+(blocked(x,r,list)?"disabled":"")+'><span>'+(r.picked.has(x.id)?"✓ ":blocked(x,r,list)?"⊘ ":"＋ ")+x.name+'</span><span class="price">'+x.cost+'</span></button>').join("")).join("");
+ $("traits").scrollTop=scroll;
+ $("traits").querySelectorAll("button").forEach(b=>b.onclick=()=>{const x=s.map.get(b.dataset.id);if(blocked(x,r,list))return;r.picked.has(x.id)?r.picked.delete(x.id):r.picked.add(x.id);r.result="";render()});
+ $("perks").innerHTML=s.ids.length?s.ids.map(id=>'<span class="chip">'+s.map.get(id).name+'</span>').join(""):'<div class="empty">평범한 이상형을 선택하세요.</div>';
+ $("defects").innerHTML=s.active.length?s.active.map(d=>'<article class="db '+(d.req.length>=3?"hidden":d.req.length===2?"synergy":"")+'"><div class="row meta"><span>'+(d.req.length>=3?"SECRET COMBO":d.req.length===2?"SYNERGY":"BASIC")+'</span><span>'+rarity[d.grade][0]+'</span></div><h3>'+d.title+'</h3><p>'+d.detail+'</p><div class="meta">'+d.req.map(id=>s.map.get(id).name).join(" + ")+'</div></article>').join(""):'<div class="empty">'+(s.over?"공개 가능한 디버프가 없습니다.":"✓ 공개된 디버프 없음 · 55 COST까지 안전합니다.")+'</div>';
+ $("finish").disabled=!s.ids.length;$("result").innerHTML=r.result;
+ $("stats").textContent="희망 조건 "+list.length+"종 · 기본 디버프 "+s.pool.filter(d=>d.req.length===1).length+"종 · 조합 디버프 "+s.pool.filter(d=>d.req.length>1).length+"종";
+}
+if(typeof document!=="undefined"){
+ $("male").onclick=()=>{mode="male";render()};
+ $("female").onclick=()=>{mode="female";render()};
+ $("reset").onclick=()=>{rounds[mode]=fresh();render()};
+ $("finish").onclick=()=>{const r=rounds[mode],s=calculate(mode,r),score=s.active.reduce((n,d)=>n+rarity[d.grade][1],0),rank=s.ids.length<3?"아직 탐색 중":!s.over?"소박한 이상형":score<=3?"이 정도는 애교죠":score<=10?"사랑으로 극복 가능?":score<=20?"조건은 분명 완벽했다":score<=40?"결혼 전 종합감사 필요":"평범남녀 레이드 최종 보스";r.result='<small>FINAL MATCH RESULT</small><h2>'+rank+'</h2>충족 조건 '+s.ids.length+'개<br>최종 COST '+s.cost+' / 55<br>공개 디버프 '+s.active.length+'개<br>관계 리스크 '+score+'점<br><br>조건은 모두 충족했습니다. 이상입니다.';render()};
+ render();
+}
