@@ -51,3 +51,9 @@
   #finish #finish-label,#finish #finish-label::before,#finish #finish-label::after{animation:none!important;transform:none!important}
   #finish #finish-label::before,#finish #finish-label::after{opacity:0!important}
 }
+
+/* V8.14: newly revealed debuffs retain their rarity colors. */
+.db.is-new{animation:debuff-reveal .8s ease-out 2;box-shadow:0 0 0 1px var(--grade),0 0 13px -5px var(--grade)}
+.db .new-label{display:inline-block;vertical-align:middle;margin-left:4px;padding:1px 5px;border:1px solid currentColor;border-radius:4px;color:var(--grade);font-size:9px;font-weight:950;letter-spacing:.7px;line-height:1.5;white-space:nowrap}
+@keyframes debuff-reveal{0%{box-shadow:0 0 0 1px var(--grade),0 0 0 0 transparent}35%{box-shadow:0 0 0 2px var(--grade),0 0 17px -2px var(--grade)}100%{box-shadow:0 0 0 1px var(--grade),0 0 13px -5px var(--grade)}}
+@media(prefers-reduced-motion:reduce){.db.is-new{animation:none}}
