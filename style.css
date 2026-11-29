@@ -152,3 +152,18 @@
 100%{opacity:0;left:54%;top:70%}
 }
 @media(min-width:700px){#trauma-veil .trauma-whisper:last-child{font-size:clamp(20px,2.65vw,30px)}}
+
+/* V8.31: independent profile and debuff panels; preserve mobile two-column flow. */
+.layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.profile-and-debuffs{display:flex;flex-direction:column;min-width:0;gap:12px}
+.profile-and-debuffs>.panel{margin-top:0}
+.profile-and-debuffs{margin-top:12px}
+.debuff-panel{border-color:#774252}
+.debuff-panel>h2{color:#ff91a5;line-height:1.45}
+@media(max-width:600px){.profile-and-debuffs{gap:7px}.debuff-panel>h2{font-size:13px}}
+@media(min-width:1000px){
+ main{max-width:1440px}
+ .layout{grid-template-columns:minmax(0,1.05fr) minmax(0,.7fr) minmax(0,1.25fr)}
+ .profile-and-debuffs{display:contents}
+ .profile-and-debuffs>.panel{margin-top:12px}
+}
