@@ -28,7 +28,24 @@ function karmaLevel(cost){return cost<=55?0:cost<=80?1:cost<=110?2:cost<=150?3:4
 function karmaMessage(cost){return cost<=55?"아직 감당할 수 있는 욕심입니다.":cost<=80?"업보가 쌓이기 시작합니다.":cost<=110?"모든 선택에는 대가가 따릅니다.":cost<=150?"우주는 공평합니다.":"신도 이런 배우자는 창조하지 못했습니다."}
 function effectiveKarma(base,boost){return boost?Math.round(base*11/10):base}
 function traumaMode(m,r){return m==="female"&&r.picked.has("looks")}
-function render(){
+function renderPerks(s,addedPerk){
+ const panel=$("perks");
+ const existing=new Map([...panel.querySelectorAll(".chip[data-id]")].map(node=>[node.dataset.id,node]));
+ const wanted=new Set(s.ids);
+ for(const [id,node] of existing)if(!wanted.has(id)){node.remove();existing.delete(id)}
+ if(!s.ids.length){if(!panel.querySelector(".empty"))panel.innerHTML='<div class="empty">평범한 이상형을 선택하세요.</div>';return}
+ panel.querySelector(".empty")?.remove();
+ let cursor=panel.firstElementChild;
+ for(const id of s.ids){
+  let chip=existing.get(id);
+  if(!chip){chip=document.createElement("span");chip.className="chip";chip.dataset.id=id}
+  if(chip.textContent!==s.map.get(id).name)chip.textContent=s.map.get(id).name;
+  if(chip!==cursor)panel.insertBefore(chip,cursor);
+  cursor=chip.nextElementSibling;
+  if(id===addedPerk){chip.classList.add("chip-pop");chip.addEventListener("animationend",()=>chip.classList.remove("chip-pop"),{once:true})}
+ }
+}
+function render(addedPerk=null){
  const r=rounds[mode],list=TRAITS[mode],s=calculate(mode,r),cats=[...new Set(list.map(x=>x.cat))];
  document.documentElement.classList.toggle("trauma-mode",traumaMode(mode,r));
  document.documentElement.style.setProperty("--accent",mode==="male"?"#ff789d":"#62dce7");
@@ -41,8 +58,8 @@ function render(){
  $("filters").innerHTML=["전체",...cats].map(c=>'<button class="'+(c===r.filter?"on":"")+'" data-cat="'+c+'">'+c+'</button>').join("");
  $("filters").querySelectorAll("button").forEach(b=>b.onclick=()=>{r.filter=b.dataset.cat;render()});
  $("traits").innerHTML=cats.filter(c=>r.filter==="전체"||c===r.filter).map(c=>'<div class="cat">'+c+'</div>'+list.filter(x=>x.cat===c).map(x=>'<button class="trait '+(r.picked.has(x.id)?"on":"")+'" data-id="'+x.id+'" aria-pressed="'+r.picked.has(x.id)+'" '+(blocked(x,r,list)?"disabled":"")+'><span>'+(r.picked.has(x.id)?"✓ ":blocked(x,r,list)?"⊘ ":"＋ ")+x.name+'</span><span class="price">+'+x.cost+' KARMA</span></button>').join("")).join("");
- $("traits").querySelectorAll("button").forEach(b=>b.onclick=()=>{const x=s.map.get(b.dataset.id);if(blocked(x,r,list))return;r.picked.has(x.id)?r.picked.delete(x.id):r.picked.add(x.id);r.newDefects=newDefectTitles(s.active,calculate(mode,r).active);r.result="";render()});
- $("perks").innerHTML=s.ids.length?s.ids.map(id=>'<span class="chip">'+s.map.get(id).name+'</span>').join(""):'<div class="empty">평범한 이상형을 선택하세요.</div>';
+ $("traits").querySelectorAll("button").forEach(b=>b.onclick=()=>{const x=s.map.get(b.dataset.id);if(blocked(x,r,list))return;const adding=!r.picked.has(x.id);adding?r.picked.add(x.id):r.picked.delete(x.id);r.newDefects=newDefectTitles(s.active,calculate(mode,r).active);r.result="";render(adding?x.id:null)});
+ renderPerks(s,addedPerk);
  const defectHtml=s.active.length?s.active.map(d=>'<article class="db rarity-'+d.grade.toLowerCase()+' '+(d.req.length>=3?"combo-secret":(d.req.length===2||d.anyOf)?"combo-synergy":"combo-basic")+(r.newDefects.has(d.title)?" is-new":"")+'"><div class="row meta"><span class="combo-label">'+(d.req.length>=3?"✦ SECRET COMBO":(d.req.length===2||d.anyOf)?"◇ SYNERGY":"BASIC")+'</span><span class="rarity-label">'+rarity[d.grade][0]+'</span></div><h3>'+d.title+(r.newDefects.has(d.title)?' <span class="new-label">NEW</span>':'')+'</h3><p>'+d.detail+'</p><div class="meta">'+[...d.req,...(d.anyOf?d.anyOf.filter(id=>r.picked.has(id)).slice(0,1):[])].map(id=>s.map.get(id).name).join(" + ")+'</div></article>').join(""):'<div class="empty">'+(s.over?"현재 조합에서 공개할 디버프는 없습니다. 순수 장점도 KARMA는 소비합니다.":"✓ 공개된 디버프 없음 · 55 KARMA까지 안전합니다.")+'</div>';
  const defects=$("defects"); if(defects.dataset.rendered!==defectHtml){defects.innerHTML=defectHtml;defects.dataset.rendered=defectHtml}
  const finish=$("finish"),label=s.over?"그래도 만나겠습니다":"만나겠습니다"; const labelNode=$("finish-label"); if(labelNode.textContent!==label)labelNode.textContent=label; labelNode.dataset.text=label; finish.dataset.glitch=String(karmaLevel(s.cost));$("finish").disabled=!s.ids.length;$("result").innerHTML=r.result;
