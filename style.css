@@ -81,8 +81,8 @@
 /* V8.28: wandering whispers across two dimensions, one at a time. */
 .trauma-whisper{left:0;top:0;right:auto;width:min(17em,72vw);max-width:72vw;text-align:center;color:#ffe4e8;font-size:clamp(17px,3.5vw,30px);font-weight:900;letter-spacing:-.025em;line-height:1.45;text-wrap:balance;overflow-wrap:normal;text-shadow:0 2px 3px #100008,0 -1px 3px #100008,2px 0 3px #100008,-2px 0 3px #100008,0 0 9px #5f122b,0 0 22px #6c142d;transform:translate(calc(-1 * var(--anchor-x,50%)), -50%);will-change:top,left,opacity}
 .trauma-whisper:first-child,.trauma-whisper:last-child{left:clamp(min(35vw,calc(8.5em + 12px)),50%,max(65vw,calc(100% - 8.5em - 12px)));top:50%;right:auto;text-align:center;animation:none}
-.trauma-mode .trauma-whisper:first-child{animation:trauma-roam-a 44s linear infinite}
-.trauma-mode .trauma-whisper:last-child{animation:trauma-roam-b 44s linear infinite}
+.trauma-mode .trauma-whisper:first-child{animation:trauma-roam-a 40s linear infinite}
+.trauma-mode .trauma-whisper:last-child{animation:trauma-roam-b 40s linear infinite}
 .trauma-surcharge{font-size:.72em;color:#ffd0d9}
 @keyframes trauma-roam-a{
 0%{opacity:0;left:clamp(min(35vw,calc(8.5em + 12px)),19.759999999999998%,max(65vw,calc(100% - 8.5em - 12px)));top:18%}
