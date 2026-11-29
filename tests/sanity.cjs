@@ -31,6 +31,7 @@ for(const m of ["male","female"]){
    const reverse=calculate(m,{picked:new Set(selected.slice().reverse()),seed});
    check(JSON.stringify(after.active)===JSON.stringify(reverse.active),"order independence");
    check(after.cost>55||after.active.length===0,"safe budget");
+   check(after.active.every((d,i,a)=>!i||rarity[a[i-1].grade][1]<=rarity[d.grade][1]),"rarity ascending order");
    check(after.active.every(d=>d.req.every(id=>selected.includes(id))&&(!d.anyOf||d.anyOf.some(id=>selected.includes(id)))&&!d.ban.some(id=>selected.includes(id))),"invalid active rule");
    for(const d of before.active){
     if(!d.ban.some(id=>selected.includes(id)))check(after.active.some(a=>a.title===d.title),"unexpected disappearing debuff "+d.title);
