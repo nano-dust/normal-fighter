@@ -364,3 +364,66 @@ const EMOTIONAL_TRAITS=[
 EXCLUSIVE_TRAITS.female.push(...EMOTIONAL_TRAITS);
 TRAITS.female.push(...EMOTIONAL_TRAITS);
 for(const trait of EMOTIONAL_TRAITS)KARMA_WEIGHTS.female[trait.id]=trait.cost;
+
+// V8.23: male trust and drinking-related expansion.
+const TRUST_TRAITS=[
+  {
+    "id": "clean_drunk",
+    "name": "술버릇이 깔끔함",
+    "cost": 10,
+    "cat": "생활",
+    "group": ""
+  },
+  {
+    "id": "afterwork_home",
+    "name": "회식 후 바로 귀가함",
+    "cost": 9,
+    "cat": "생활",
+    "group": ""
+  },
+  {
+    "id": "no_drink_pressure",
+    "name": "술자리를 강요하지 않음",
+    "cost": 6,
+    "cat": "생활",
+    "group": ""
+  },
+  {
+    "id": "clear_boundaries",
+    "name": "이성에게 확실하게 선을 그음",
+    "cost": 15,
+    "cat": "관계",
+    "group": ""
+  },
+  {
+    "id": "no_nightlife",
+    "name": "유흥업소에 가지 않음",
+    "cost": 12,
+    "cat": "생활",
+    "group": ""
+  },
+  {
+    "id": "no_flirt",
+    "name": "다른 여자에게 여지를 주지 않음",
+    "cost": 13,
+    "cat": "관계",
+    "group": ""
+  },
+  {
+    "id": "open_relationship",
+    "name": "연애 사실을 숨기지 않음",
+    "cost": 9,
+    "cat": "관계",
+    "group": ""
+  },
+  {
+    "id": "late_notice",
+    "name": "늦은 귀가 시 미리 알려줌",
+    "cost": 8,
+    "cat": "관계",
+    "group": ""
+  }
+];
+EXCLUSIVE_TRAITS.male.push(...TRUST_TRAITS);
+TRAITS.male.push(...TRUST_TRAITS);
+for(const trait of TRUST_TRAITS)KARMA_WEIGHTS.male[trait.id]=trait.cost;

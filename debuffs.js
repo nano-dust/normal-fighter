@@ -1,4 +1,4 @@
-// V8.22: emotional communication expansion and compatibility audit.
+// V8.23: male trust and drinking-related expansion.
 const RULES=[
   {
     "req": [
@@ -789,7 +789,8 @@ const RULES=[
     "grade": "R",
     "ban": [
       "reply",
-      "no_silent"
+      "no_silent",
+      "late_notice"
     ]
   },
   {
@@ -864,7 +865,9 @@ const RULES=[
     "title": "일정 공유 선택제",
     "detail": "장기 여행 계획도 출발 직전에 알려준다.",
     "grade": "R",
-    "ban": []
+    "ban": [
+      "late_notice"
+    ]
   },
   {
     "req": [
@@ -1541,7 +1544,10 @@ const RULES=[
     "title": "팬과 친구는 다릅니다",
     "detail": "이성 친구는 없지만 이성 팬 전용 오픈채팅방을 운영한다.",
     "grade": "R",
-    "ban": []
+    "ban": [
+      "clear_boundaries",
+      "no_flirt"
+    ]
   },
   {
     "req": [
@@ -1563,7 +1569,8 @@ const RULES=[
     "detail": "전 연인에게 데이트 착장 조언을 받는다.",
     "grade": "E",
     "ban": [
-      "noex"
+      "noex",
+      "clear_boundaries"
     ]
   },
   {
@@ -1698,7 +1705,9 @@ const RULES=[
     "title": "지정 대리기사 VIP",
     "detail": "친구들 회식이 끝날 때마다 픽업 요청을 받는다.",
     "grade": "R",
-    "ban": []
+    "ban": [
+      "afterwork_home"
+    ]
   },
   {
     "req": [
@@ -1744,7 +1753,9 @@ const RULES=[
     "title": "건전한 취미 강제 동기화",
     "detail": "술과 게임을 하지 않는 본인 기준에 맞춰 연인에게도 모든 여가를 바꾸라고 한다.",
     "grade": "E",
-    "ban": []
+    "ban": [
+      "no_drink_pressure"
+    ]
   },
   {
     "req": [
@@ -1816,7 +1827,9 @@ const RULES=[
     "detail": "이성 친구는 없지만 전 연인과 정기적으로 연락한다.",
     "grade": "E",
     "ban": [
-      "noex"
+      "noex",
+      "clear_boundaries",
+      "no_flirt"
     ]
   },
   {
@@ -1932,7 +1945,9 @@ const RULES=[
     "title": "지정 대리기사",
     "detail": "친구 술자리가 끝나면 새벽마다 전원 귀가를 책임진다.",
     "grade": "R",
-    "ban": []
+    "ban": [
+      "afterwork_home"
+    ]
   },
   {
     "req": [
@@ -2228,7 +2243,9 @@ const RULES=[
     "title": "싱글 캐릭터 계약",
     "detail": "광고 계약상 연애 사실을 공개할 수 없다.",
     "grade": "E",
-    "ban": []
+    "ban": [
+      "open_relationship"
+    ]
   },
   {
     "req": [
@@ -2430,7 +2447,10 @@ const RULES=[
     "title": "업무상 관계입니다",
     "detail": "이성 동료와 밤마다 통화하지만 본인 기준으로는 업무 관계이므로 이성 친구가 아니라고 설명한다.",
     "grade": "R",
-    "ban": []
+    "ban": [
+      "clear_boundaries",
+      "no_flirt"
+    ]
   },
   {
     "req": [
@@ -3825,5 +3845,265 @@ const RULES=[
     "detail": "사소한 일에 서운해하지 않고 감정도 안정적이며 애정 확인을 요구하지 않는다. 본인이 제공하는 평온함을 상대에게도 똑같이 기대해 반복되는 위로 요청은 관계의 불균형으로 판단한다.",
     "grade": "E",
     "ban": []
+  },
+  {
+    "mode": "male",
+    "req": [
+      "clean_drunk"
+    ],
+    "title": "주량 종료 알림",
+    "detail": "술에 취해 실수하지 않도록 정해 둔 주량에 도달하면 바로 잔을 내려놓는다. 여자친구가 한 잔 더 즐기고 싶어도 함께 마셔 주지는 않는다.",
+    "grade": "C",
+    "ban": []
+  },
+  {
+    "mode": "male",
+    "req": [
+      "clean_drunk"
+    ],
+    "title": "술자리 쌍방 기준",
+    "detail": "본인이 술에 취해 실수하지 않도록 조절하는 만큼 여자친구에게도 같은 절제를 기대한다. 술에 취해 한 말을 다음 날 기억하지 못하면 그냥 웃고 넘어가지는 않는다.",
+    "grade": "R",
+    "ban": []
+  },
+  {
+    "mode": "male",
+    "req": [
+      "afterwork_home"
+    ],
+    "title": "2차 메뉴 품절",
+    "detail": "회식이 끝나면 집으로 직행하는 습관이 있어, 그날 늦은 시간에 잠깐 만나자는 제안도 다음 날로 미룬다.",
+    "grade": "C",
+    "ban": []
+  },
+  {
+    "mode": "male",
+    "req": [
+      "afterwork_home"
+    ],
+    "title": "회식 인간관계 손절 아닌 손해",
+    "detail": "회식 뒤 사적인 자리에는 거의 참여하지 않아 동료들이 그 자리에서 정한 여행이나 모임 소식을 놓친다. 함께 가기로 한 모임도 뒤늦게 알게 된다.",
+    "grade": "R",
+    "ban": []
+  },
+  {
+    "mode": "male",
+    "req": [
+      "no_drink_pressure"
+    ],
+    "title": "각자 잔의 온도 차이",
+    "detail": "상대가 술을 마시든 말든 존중한다. 내가 같이 한잔하며 분위기를 맞추고 싶어도 본인은 자기 페이스대로 마신다.",
+    "grade": "C",
+    "ban": []
+  },
+  {
+    "mode": "male",
+    "req": [
+      "no_drink_pressure"
+    ],
+    "title": "주량은 각자 책임",
+    "detail": "술을 권하지도 않고 상대의 음주 선택도 존중한다. 내가 너무 많이 마시려 할 때 대신 말려 주기를 기대했다면 기준을 미리 상의해야 한다.",
+    "grade": "R",
+    "ban": []
+  },
+  {
+    "mode": "male",
+    "req": [
+      "clear_boundaries"
+    ],
+    "title": "소개팅 주선 불가",
+    "detail": "오해를 만들지 않으려고 이성 지인과 사적인 연락을 최소화한다. 여자친구가 친구를 소개해 달라고 해도 연결해 줄 사람이 거의 없다.",
+    "grade": "C",
+    "ban": []
+  },
+  {
+    "mode": "male",
+    "req": [
+      "clear_boundaries"
+    ],
+    "title": "선 긋기는 쌍방 적용",
+    "detail": "이성 지인과 단둘이 늦은 밤 술을 마시지 않는 만큼 연인에게도 같은 기준을 기대한다. 서로 허용하는 교류의 범위를 합의해야 한다.",
+    "grade": "R",
+    "ban": []
+  },
+  {
+    "mode": "male",
+    "req": [
+      "no_nightlife"
+    ],
+    "title": "회식 코스 별도 귀가",
+    "detail": "회식이 본인 원칙에 맞지 않는 업소로 이어지면 먼저 자리를 뜬다. 지인들이 부부 동반으로 잡은 모임도 장소에 따라 참석 여부를 다시 조율해야 한다.",
+    "grade": "C",
+    "ban": []
+  },
+  {
+    "mode": "male",
+    "req": [
+      "no_nightlife"
+    ],
+    "title": "거래처 접대 거절",
+    "detail": "업무상 접대라 해도 유흥업소에는 가지 않는다. 그 때문에 거래처와의 관계가 틀어지거나 성과에 불이익이 생기면 둘의 경제 계획에도 영향을 줄 수 있다.",
+    "grade": "R",
+    "ban": []
+  },
+  {
+    "mode": "male",
+    "req": [
+      "no_flirt"
+    ],
+    "title": "친절과 호감 구분 협의",
+    "detail": "오해할 만한 메시지는 보내지 않는 사람이다. 여자친구가 이성 동료의 개인적인 부탁을 들어주는 상황에서도 어떤 선이 적절한지 함께 정하고 싶어 한다.",
+    "grade": "C",
+    "ban": []
+  },
+  {
+    "mode": "male",
+    "req": [
+      "no_flirt"
+    ],
+    "title": "연애 중 썸 농담 금지",
+    "detail": "자신이 다른 사람과 썸처럼 보이는 농담을 하지 않는 만큼 여자친구가 이성 지인과 그런 농담을 주고받으면 진지하게 문제를 제기한다.",
+    "grade": "R",
+    "ban": []
+  },
+  {
+    "mode": "male",
+    "req": [
+      "open_relationship"
+    ],
+    "title": "지인들 자동 업데이트",
+    "detail": "새로 만난 지인에게도 여자친구가 있다고 자연스럽게 소개한다. 아직 연애 사실을 주변에 알릴 준비가 되지 않았다면 공개 시점을 따로 맞춰야 한다.",
+    "grade": "C",
+    "ban": []
+  },
+  {
+    "mode": "male",
+    "req": [
+      "open_relationship"
+    ],
+    "title": "공개 연애의 후속 질문",
+    "detail": "주변에 연애 사실을 알려 둔 만큼 싸우거나 헤어질 위기가 생기면 지인들이 여자친구 근황을 계속 묻는다. 사적인 일에 답해야 하는 상황이 많아진다.",
+    "grade": "R",
+    "ban": []
+  },
+  {
+    "mode": "male",
+    "req": [
+      "late_notice"
+    ],
+    "title": "귀가 예정 시각 수정",
+    "detail": "귀가가 늦어질 때마다 시간을 알려 준다. 일정이 자주 바뀌는 날에는 계획을 세웠다가 다시 조정하는 일이 반복된다.",
+    "grade": "C",
+    "ban": []
+  },
+  {
+    "mode": "male",
+    "req": [
+      "late_notice"
+    ],
+    "title": "예고와 합의는 별개",
+    "detail": "늦어지는 사실은 늘 미리 알리지만 그날 더 오래 머물기로 한 결정 자체는 이미 내린 상태다. 여자친구가 함께 보낼 시간을 기대했다면 통보만으로는 해결되지 않는다.",
+    "grade": "R",
+    "ban": []
+  },
+  {
+    "mode": "male",
+    "req": [
+      "clean_drunk",
+      "many"
+    ],
+    "title": "술자리 정산 담당",
+    "detail": "취해도 실수하지 않고 친구도 많아서 술자리가 끝날 때마다 계산서와 분실물을 챙기는 역할을 맡는다. 정작 둘의 귀가 시간은 늦어진다.",
+    "grade": "C",
+    "ban": [
+      "afterwork_home"
+    ]
+  },
+  {
+    "mode": "male",
+    "req": [
+      "afterwork_home",
+      "late_notice"
+    ],
+    "title": "회식 종료 시각 중계",
+    "detail": "회식이 끝나면 바로 귀가하고 늦어지면 알려 준다. 덕분에 함께 저녁 먹을 시간을 맞추려다가 회식이 길어지는 날에는 저녁 준비만 여러 번 미뤄진다.",
+    "grade": "C",
+    "ban": []
+  },
+  {
+    "mode": "male",
+    "req": [
+      "clear_boundaries",
+      "no_flirt"
+    ],
+    "title": "이성 교류 공동 약관",
+    "detail": "다른 여자에게 여지를 주지 않고 선도 확실하다. 본인에게 적용한 기준을 연인에게도 그대로 요구해 이성 동료와의 친목 자리까지 매번 협의해야 한다.",
+    "grade": "R",
+    "ban": [
+      "free"
+    ]
+  },
+  {
+    "mode": "male",
+    "req": [
+      "open_relationship",
+      "sns"
+    ],
+    "title": "공개 커플의 시선",
+    "detail": "연애 사실을 공개하고 SNS에도 일상을 올린다. 지인들이 둘의 기념일과 여행까지 기억해서 평소와 다른 게시물이 올라오면 무슨 일이 있냐는 질문이 쏟아진다.",
+    "grade": "R",
+    "ban": []
+  },
+  {
+    "mode": "male",
+    "req": [
+      "no_nightlife",
+      "corp",
+      "salary"
+    ],
+    "title": "접대 거절의 대가",
+    "detail": "높은 연봉을 받는 직장에서 유흥업소 접대를 거절한다. 상사가 그런 접대를 업무의 일부로 요구해 갈등이 생기고, 승진보다 원칙을 지키기 위해 이직까지 고민한다. 함께 짜 둔 결혼 자금 계획도 다시 검토해야 한다.",
+    "grade": "E",
+    "ban": []
+  },
+  {
+    "mode": "male",
+    "req": [
+      "clear_boundaries",
+      "no_flirt",
+      "noex"
+    ],
+    "title": "과거까지 같은 기준",
+    "detail": "다른 여자와 선을 확실히 긋고 전 연인과도 연락하지 않는다. 여자친구도 똑같이 정리하기를 기대해 오래된 이성 지인과 전 연인이 포함된 동창 모임까지 관계의 경계를 두고 갈등이 생긴다.",
+    "grade": "E",
+    "ban": [
+      "free"
+    ]
+  },
+  {
+    "mode": "male",
+    "req": [
+      "clean_drunk",
+      "no_drink_pressure",
+      "late_notice"
+    ],
+    "title": "술 문제는 각자 해결",
+    "detail": "본인은 술을 절제하고 남에게 강요하지 않으며 귀가도 알린다. 여자친구가 음주로 곤란한 일이 반복되면 자신이 지키는 원칙을 상대도 지켜야 한다며 관계의 지속 여부를 진지하게 논의한다.",
+    "grade": "E",
+    "ban": []
+  },
+  {
+    "mode": "male",
+    "req": [
+      "open_relationship",
+      "clear_boundaries",
+      "no_flirt"
+    ],
+    "title": "공개 연애와 사생활 경계",
+    "detail": "연애를 숨기지 않고 다른 이성에게도 선을 확실히 긋는다. 주변에 떳떳해야 한다는 생각이 강해 둘의 관계에 대한 공개 범위와 이성 교류 기준까지 동일하게 맞추기를 기대한다.",
+    "grade": "R",
+    "ban": [
+      "free"
+    ]
   }
 ];
