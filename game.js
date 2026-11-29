@@ -1,4 +1,4 @@
-// V8.11 deterministic hybrid engine.
+// V8.12 deterministic hybrid engine.
 const BUDGET=55;
 const $=id=>document.getElementById(id);
 const hash=s=>{let h=2166136261;for(const ch of s){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)}h^=h>>>16;h=Math.imul(h,0x85ebca6b);h^=h>>>13;return (h^(h>>>16))>>>0};
@@ -23,6 +23,7 @@ function calculate(m,r){
  return {map,ids,cost,over,active:[...new Map(active.map(d=>[d.title,d])).values()].sort((a,b)=>rarity[a.grade][1]-rarity[b.grade][1]),pool};
 }
 function blocked(x,r,list){return !r.picked.has(x.id)&&!!x.group&&list.some(y=>y.group===x.group&&r.picked.has(y.id))}
+function karmaLevel(cost){return cost<=55?0:cost<=80?1:cost<=110?2:cost<=150?3:4}
 function karmaMessage(cost){return cost<=55?"아직 감당할 수 있는 욕심입니다.":cost<=80?"업보가 쌓이기 시작합니다.":cost<=110?"모든 선택에는 대가가 따릅니다.":cost<=150?"우주는 공평합니다.":"신도 이런 배우자는 창조하지 못했습니다."}
 function render(){
  const r=rounds[mode],list=TRAITS[mode],s=calculate(mode,r),cats=[...new Set(list.map(x=>x.cat))];
@@ -40,7 +41,7 @@ function render(){
  $("traits").querySelectorAll("button").forEach(b=>b.onclick=()=>{const x=s.map.get(b.dataset.id);if(blocked(x,r,list))return;r.picked.has(x.id)?r.picked.delete(x.id):r.picked.add(x.id);r.result="";render()});
  $("perks").innerHTML=s.ids.length?s.ids.map(id=>'<span class="chip">'+s.map.get(id).name+'</span>').join(""):'<div class="empty">평범한 이상형을 선택하세요.</div>';
  $("defects").innerHTML=s.active.length?s.active.map(d=>'<article class="db rarity-'+d.grade.toLowerCase()+' '+(d.req.length>=3?"combo-secret":(d.req.length===2||d.anyOf)?"combo-synergy":"combo-basic")+'"><div class="row meta"><span class="combo-label">'+(d.req.length>=3?"✦ SECRET COMBO":(d.req.length===2||d.anyOf)?"◇ SYNERGY":"BASIC")+'</span><span class="rarity-label">'+rarity[d.grade][0]+'</span></div><h3>'+d.title+'</h3><p>'+d.detail+'</p><div class="meta">'+[...d.req,...(d.anyOf?d.anyOf.filter(id=>r.picked.has(id)).slice(0,1):[])].map(id=>s.map.get(id).name).join(" + ")+'</div></article>').join(""):'<div class="empty">'+(s.over?"공개 가능한 디버프가 없습니다.":"✓ 공개된 디버프 없음 · 55 KARMA까지 안전합니다.")+'</div>';
- $("finish").textContent=s.over?"그래도 만나겠습니다":"만나겠습니다";$("finish").disabled=!s.ids.length;$("result").innerHTML=r.result;
+ const finish=$("finish"),label=s.over?"그래도 만나겠습니다":"만나겠습니다"; const labelNode=$("finish-label"); if(labelNode.textContent!==label)labelNode.textContent=label; labelNode.dataset.text=label; finish.dataset.glitch=String(karmaLevel(s.cost));$("finish").disabled=!s.ids.length;$("result").innerHTML=r.result;
  $("stats").textContent="희망 조건 "+list.length+"종 · 기본 디버프 "+s.pool.filter(d=>d.req.length===1&&!d.anyOf).length+"종 · 조합 디버프 "+s.pool.filter(d=>(d.req.length>1||d.anyOf)).length+"종";
 }
 if(typeof document!=="undefined"){

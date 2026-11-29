@@ -13,3 +13,41 @@
 .db.combo-secret .combo-label{border:3px double #c6cbd7;border-radius:4px;padding:1px 6px;font-weight:900}
 .db.combo-synergy{outline:1px dashed #a1a9bb66;outline-offset:-5px}
 .db.combo-secret{outline:3px double #c6cbd788;outline-offset:-6px;box-shadow:inset 0 0 12px #ffffff0a}
+
+/* V8.12: animate only the label; the button remains a stable hit target. */
+#finish{position:relative;overflow:hidden;isolation:isolate}
+#finish-label{position:relative;display:inline-block;line-height:1.45;white-space:nowrap;pointer-events:none}
+#finish-label::before,#finish-label::after{content:attr(data-text);position:absolute;inset:0;pointer-events:none;opacity:0}
+#finish[data-glitch="1"]{--amp:1px;--skew:2deg;--speed:2.4s;--ghost:.24}
+#finish[data-glitch="2"]{--amp:2px;--skew:5deg;--speed:1.65s;--ghost:.4}
+#finish[data-glitch="3"]{--amp:3px;--skew:9deg;--speed:1.05s;--ghost:.58}
+#finish[data-glitch="4"]{--amp:5px;--skew:15deg;--speed:.68s;--ghost:.75}
+#finish:not([data-glitch="0"]):not(:disabled) #finish-label{animation:karma-warp var(--speed) infinite steps(2,end)}
+#finish:not([data-glitch="0"]):not(:disabled) #finish-label::before{color:#164a65;text-shadow:1px 0 #00e5ff;opacity:var(--ghost);animation:karma-slice-a calc(var(--speed)*1.13) infinite steps(2,end)}
+#finish:not([data-glitch="0"]):not(:disabled) #finish-label::after{color:#80153e;text-shadow:-1px 0 #ff3d8f;opacity:var(--ghost);animation:karma-slice-b calc(var(--speed)*.87) infinite steps(2,end)}
+@keyframes karma-warp{
+  0%,100%{transform:translate(0,0) skewX(0deg)}
+  12%{transform:translate(var(--amp),0) skewX(var(--skew))}
+  25%{transform:translate(calc(var(--amp)*-.7),1px) skewX(calc(var(--skew)*-.6))}
+  38%{transform:translate(0,-1px) skewX(0deg)}
+  50%{transform:translate(calc(var(--amp)*-1),0) skewX(calc(var(--skew)*-1))}
+  63%{transform:translate(calc(var(--amp)*.5),1px) skewX(calc(var(--skew)*.4))}
+  75%{transform:translate(0,0) skewX(0deg)}
+  88%{transform:translate(var(--amp),-1px) skewX(calc(var(--skew)*.75))}
+}
+@keyframes karma-slice-a{
+  0%,100%{clip-path:inset(0 0 72% 0);transform:translate(calc(var(--amp)*-1),0)}
+  25%{clip-path:inset(30% 0 48% 0);transform:translate(var(--amp),0)}
+  50%{clip-path:inset(65% 0 0 0);transform:translate(calc(var(--amp)*-1),1px)}
+  75%{clip-path:inset(18% 0 62% 0);transform:translate(var(--amp),-1px)}
+}
+@keyframes karma-slice-b{
+  0%,100%{clip-path:inset(60% 0 0 0);transform:translate(var(--amp),0)}
+  25%{clip-path:inset(0 0 75% 0);transform:translate(calc(var(--amp)*-1),1px)}
+  50%{clip-path:inset(42% 0 32% 0);transform:translate(var(--amp),-1px)}
+  75%{clip-path:inset(72% 0 0 0);transform:translate(calc(var(--amp)*-1),0)}
+}
+@media(prefers-reduced-motion:reduce){
+  #finish #finish-label,#finish #finish-label::before,#finish #finish-label::after{animation:none!important;transform:none!important}
+  #finish #finish-label::before,#finish #finish-label::after{opacity:0!important}
+}
