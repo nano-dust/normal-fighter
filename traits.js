@@ -265,8 +265,8 @@ const EXCLUSIVE_TRAITS={
     },
     {
       "id": "inlaws",
-      "name": "시댁과 적당한 거리 유지",
-      "cost": 10,
+      "name": "내 부모님에게도 잘함",
+      "cost": 12,
       "cat": "가족",
       "group": ""
     },
