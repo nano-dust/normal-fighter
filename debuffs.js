@@ -1,4 +1,4 @@
-// V8.2: single-trait and synergy rules. Format: prerequisites, title, description, severity, exclusions.
+// V8.3: single-trait and synergy rules. Format: prerequisites, title, description, severity, exclusions.
 const RULES=[];
 function add(req,title,detail,grade="R",ban=""){RULES.push({req:req.split(" "),title,detail,grade,ban:ban?ban.split(" "):[]});}
 const BASE={
@@ -63,7 +63,7 @@ height:["좌석 추가금|장거리 이동에는 다리를 펼 수 있는 좌석
 looks:["칭찬 인플레이션|외모 칭찬에 익숙해 연인의 칭찬에도 별다른 반응이 없다.","증명사진 재촬영|소개 사진이 마음에 들지 않는다며 사진을 공유하지 않는다."],
 corp:["희망퇴직 대상자|최근 인사팀 면담을 마쳤고 아직 가족에게 알리지 않았다.|E","해외 파견 확정|내년부터 3년간 해외 사업장 근무 예정이다.|E","퇴사 D-90|창업을 위해 퇴사할 날짜를 확정했다.|E"],
 salary:["성과급의 기적|지난해 특별성과급 덕분에 억대 연봉을 달성했다.","연봉의 착시|연봉은 높지만 세전 금액이며 각종 공제 후 기대한 생활비보다 적다."],
-nofriend:["업무상 관계입니다|이성 동료와 심야 통화를 업무로 분류한다.","관계 분류표|이성 지인은 전부 동료로 분류해 친구라는 기준이 다르다."],
+nofriend:["이성 친구 소개 불가|서로 소개해 줄 이성 친구가 없어 상대가 친구들과 함께하는 커플 모임을 계획하기 어렵다."],
 house:["선입주 부모님|본인 명의 집에 부모님이 거주해 신혼집은 별도로 필요하다.|E","세입자 장기계약|당장 입주할 수 없다.","재건축 분담금 폭탄|수억 원의 추가 자금이 필요할 수 있다.|L"],
 pro:["전문직의 비상벨|휴일에도 긴급 업무 전화가 들어오면 복귀해야 한다.","자격 유지비 청구서|교육과 협회비 등 직업 유지에 드는 고정비가 만만치 않다."],
 shoulder:["옷장 사이즈 전쟁|어깨에 맞춰 옷을 사면 다른 부분이 맞지 않아 수선비가 계속 든다.","커플룩 품절 사태|같은 디자인의 커플 옷을 살 때 본인 사이즈만 항상 품절이다."],
@@ -255,9 +255,9 @@ for(const row of [
   [
     "nodebt parents",
     "현금 없는 무채무자",
-    "가진 돈을 가족에게 빌려줘 가용 현금이 적다.",
+    "저축해 둔 돈 대부분을 가족에게 빌려줘 현재 본인 저축액이 1억 원 미만이고 가용 현금도 거의 없다.",
     "E",
-    ""
+    "saving"
   ],
   [
     "edu kind",
@@ -393,7 +393,7 @@ for(const row of [
     "nodebt"
   ],
   [
-    "nofriend few",
+    "few reply",
     "연애 시 친구 전원 해고",
     "연애하면 친구들과 연락을 끊고 연인에게 의존한다.",
     "R",
@@ -512,3 +512,7 @@ for(const row of [
     ""
   ]
 ])add(...row);
+
+// V8.3: One of these professions is required; identical title is intentional only
+// at generation time, so use one rule with explicit alternatives instead.
+RULES.push({req:["nofriend"],anyOf:["corp","public","pro"],title:"업무상 관계입니다",detail:"이성 동료와 밤마다 통화하지만 본인 기준으로는 업무 관계이므로 이성 친구가 아니라고 설명한다.",grade:"R",ban:[]});
