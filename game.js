@@ -6,7 +6,7 @@ const rarity={C:["COMMON",1],R:["RARE",2],E:["EPIC",4],L:["LEGENDARY",7]};
 const fresh=()=>({picked:new Set(),seed:Math.floor(Math.random()*4294967296),filter:"전체",result:"",newDefects:new Set()});
 let mode="male",rounds={male:fresh(),female:fresh()};
 function calculate(m,r){
- const list=TRAITS[m],map=new Map(list.map(x=>[x.id,x])),ids=[...r.picked].sort(),cost=ids.reduce((n,id)=>n+map.get(id).cost,0),over=Math.max(0,cost-BUDGET);
+ const list=TRAITS[m],map=new Map(list.map(x=>[x.id,x])),ids=[...r.picked].sort(),baseCost=ids.reduce((n,id)=>n+map.get(id).cost,0),boost=traumaMode(m,r),cost=effectiveKarma(baseCost,boost),over=Math.max(0,cost-BUDGET);
  const pool=RULES.filter(d=>(!d.mode||d.mode===m)&&d.req.every(id=>map.has(id))&&(!d.anyOf||d.anyOf.some(id=>map.has(id)))),active=[];
  if(over){
   let running=ids.filter(id=>map.get(id).pure).reduce((n,id)=>n+map.get(id).cost,0);
@@ -14,24 +14,26 @@ function calculate(m,r){
   const compatible=d=>d.req.every(id=>r.picked.has(id))&&(!d.anyOf||d.anyOf.some(id=>r.picked.has(id)))&&!d.ban.some(id=>r.picked.has(id));
   for(const id of order){
    running+=map.get(id).cost;
-   if(running<=BUDGET)continue;
+   if(effectiveKarma(running,boost)<=BUDGET)continue;
    const choices=pool.filter(d=>d.req.length===1&&!d.anyOf&&d.req[0]===id&&compatible(d)).sort((a,b)=>hash(r.seed+":risk:"+a.title)-hash(r.seed+":risk:"+b.title)||a.title.localeCompare(b.title));
-   active.push(...choices.slice(0,running>100&&map.get(id).cost>=25?2:1));
+   active.push(...choices.slice(0,effectiveKarma(running,boost)>100&&map.get(id).cost>=25?2:1));
   }
   for(const d of pool)if((d.req.length>1||d.anyOf)&&compatible(d)&&over>=(d.req.length>=3?16:1)+hash(r.seed+":combo:"+d.title)%15)active.push(d);
  }
- return {map,ids,cost,over,active:[...new Map(active.map(d=>[d.title,d])).values()].sort((a,b)=>rarity[a.grade][1]-rarity[b.grade][1]),pool};
+ return {map,ids,baseCost,boost,cost,over,active:[...new Map(active.map(d=>[d.title,d])).values()].sort((a,b)=>rarity[a.grade][1]-rarity[b.grade][1]),pool};
 }
 function newDefectTitles(before,after){const old=new Set(before.map(d=>d.title));return new Set(after.filter(d=>!old.has(d.title)).map(d=>d.title))}
 function blocked(x,r,list){return !r.picked.has(x.id)&&!!x.group&&list.some(y=>y.group===x.group&&r.picked.has(y.id))}
 function karmaLevel(cost){return cost<=55?0:cost<=80?1:cost<=110?2:cost<=150?3:4}
 function karmaMessage(cost){return cost<=55?"아직 감당할 수 있는 욕심입니다.":cost<=80?"업보가 쌓이기 시작합니다.":cost<=110?"모든 선택에는 대가가 따릅니다.":cost<=150?"우주는 공평합니다.":"신도 이런 배우자는 창조하지 못했습니다."}
+function effectiveKarma(base,boost){return boost?Math.round(base*11/10):base}
 function traumaMode(m,r){return m==="female"&&r.picked.has("looks")}
 function render(){
  const r=rounds[mode],list=TRAITS[mode],s=calculate(mode,r),cats=[...new Set(list.map(x=>x.cat))];
  document.documentElement.classList.toggle("trauma-mode",traumaMode(mode,r));
  document.documentElement.style.setProperty("--accent",mode==="male"?"#ff789d":"#62dce7");
  $("male").classList.toggle("on",mode==="male");$("female").classList.toggle("on",mode==="female");
+ $("karma-boost").hidden=!s.boost;
  $("cost").textContent=s.cost;$("cost").style.color=s.over?"#ff91a5":"#f1f4f6";$("count").textContent=s.active.length;
  $("fill").style.width=Math.min(100,s.cost/BUDGET*100)+"%";$("fill").style.background=s.over?"#ff6884":s.cost>=45?"#edbf76":"#70d5a5";
  const basic=s.active.filter(d=>d.req.length===1&&!d.anyOf).length;

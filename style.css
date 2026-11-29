@@ -73,3 +73,6 @@
 @keyframes trauma-drift-a{0%,100%{opacity:.22;transform:translate(0,0) rotate(-1deg)}30%{opacity:.63;transform:translate(2vw,3vh) rotate(.5deg)}65%{opacity:.38;transform:translate(-1vw,7vh) rotate(-.5deg)}}
 @keyframes trauma-drift-b{0%,100%{opacity:.4;transform:translate(0,0) rotate(.6deg)}40%{opacity:.65;transform:translate(-3vw,-5vh) rotate(-.7deg);text-shadow:1px 0 #741b39,-1px 0 #43505d,0 0 12px #8e253c}75%{opacity:.25;transform:translate(1vw,-9vh) rotate(.3deg)}}
 @media(prefers-reduced-motion:reduce){#trauma-veil,.trauma-mode main{transition:none}.trauma-mode .trauma-whisper{animation:none;opacity:.55;transform:none}}
+
+/* V8.26: visible surcharge while the Easter egg is active. */
+#karma-boost{color:#ec9eab;font-size:11px;font-weight:800}#karma-boost[hidden]{display:none}.trauma-surcharge{display:block;font-size:.63em;letter-spacing:.05em;margin-top:.35em}

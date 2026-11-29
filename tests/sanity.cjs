@@ -4,6 +4,16 @@ for(const file of ["traits.js","debuffs.js","game.js"])vm.runInContext(fs.readFi
 vm.runInContext(`
 function check(ok,label){if(!ok)throw new Error(label);}
 let count=0;
+for(const m of ["male","female"])for(let seed=0;seed<100;seed++){
+ const list=TRAITS[m];const map=new Map(list.map(x=>[x.id,x]));
+ for(const ids of [["looks"],["looks","salary"],["looks","time","reply","smoke"],["salary","time"],[]]){
+ const picked=new Set(ids),a=calculate(m,{picked,seed}),base=ids.reduce((n,id)=>n+map.get(id).cost,0),boost=m==="female"&&picked.has("looks");
+ check(a.baseCost===base&&a.boost===boost&&a.cost===(boost?Math.round(base*11/10):base),"surcharge calculation");
+ check(a.over===Math.max(0,a.cost-55),"surcharge threshold");
+ if(boost){const minus=new Set(picked);minus.delete("looks");const b=calculate(m,{picked:minus,seed});check(!b.boost&&b.cost===base-map.get("looks").cost,"surcharge removed");}
+ }
+ const boundary=calculate(m,{picked:new Set(["looks","time","reply","smoke"]),seed});check(boundary.baseCost===54,"boundary base");check(m==="female"?boundary.cost===59&&boundary.active.length>0:boundary.cost===54&&boundary.active.length===0,"boundary surcharge activates risk");
+}
 check(traumaMode("female",{picked:new Set(["looks"])}),"female looks activates effect");
 check(!traumaMode("male",{picked:new Set(["looks"])}),"male excluded");
 check(!traumaMode("female",fresh()),"reset clears effect");
