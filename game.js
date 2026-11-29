@@ -1,4 +1,4 @@
-// V8.1 deterministic hybrid engine.
+// V8.7 deterministic hybrid engine.
 const BUDGET=55;
 const $=id=>document.getElementById(id);
 const hash=s=>{let h=2166136261;for(const ch of s){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)}h^=h>>>16;h=Math.imul(h,0x85ebca6b);h^=h>>>13;return (h^(h>>>16))>>>0};
@@ -20,7 +20,7 @@ function calculate(m,r){
   }
   for(const d of pool)if((d.req.length>1||d.anyOf)&&compatible(d)&&over>=(d.req.length>=3?16:1)+hash(r.seed+":combo:"+d.title)%15)active.push(d);
  }
- return {map,ids,cost,over,active:[...new Map(active.map(d=>[d.title,d])).values()],pool};
+ return {map,ids,cost,over,active:[...new Map(active.map(d=>[d.title,d])).values()].sort((a,b)=>rarity[a.grade][1]-rarity[b.grade][1]),pool};
 }
 function blocked(x,r,list){return !r.picked.has(x.id)&&!!x.group&&list.some(y=>y.group===x.group&&r.picked.has(y.id))}
 function render(){
@@ -38,7 +38,7 @@ function render(){
  $("traits").scrollTop=scroll;
  $("traits").querySelectorAll("button").forEach(b=>b.onclick=()=>{const x=s.map.get(b.dataset.id);if(blocked(x,r,list))return;r.picked.has(x.id)?r.picked.delete(x.id):r.picked.add(x.id);r.result="";render()});
  $("perks").innerHTML=s.ids.length?s.ids.map(id=>'<span class="chip">'+s.map.get(id).name+'</span>').join(""):'<div class="empty">평범한 이상형을 선택하세요.</div>';
- $("defects").innerHTML=s.active.length?s.active.slice().sort((a,b)=>rarity[a.grade][1]-rarity[b.grade][1]).map(d=>'<article class="db '+(d.req.length>=3?"hidden":(d.req.length===2||d.anyOf)?"synergy":"")+'"><div class="row meta"><span>'+(d.req.length>=3?"SECRET COMBO":(d.req.length===2||d.anyOf)?"SYNERGY":"BASIC")+'</span><span>'+rarity[d.grade][0]+'</span></div><h3>'+d.title+'</h3><p>'+d.detail+'</p><div class="meta">'+[...d.req,...(d.anyOf?d.anyOf.filter(id=>r.picked.has(id)).slice(0,1):[])].map(id=>s.map.get(id).name).join(" + ")+'</div></article>').join(""):'<div class="empty">'+(s.over?"공개 가능한 디버프가 없습니다.":"✓ 공개된 디버프 없음 · 55 COST까지 안전합니다.")+'</div>';
+ $("defects").innerHTML=s.active.length?s.active.map(d=>'<article class="db '+(d.req.length>=3?"hidden":(d.req.length===2||d.anyOf)?"synergy":"")+'"><div class="row meta"><span>'+(d.req.length>=3?"SECRET COMBO":(d.req.length===2||d.anyOf)?"SYNERGY":"BASIC")+'</span><span>'+rarity[d.grade][0]+'</span></div><h3>'+d.title+'</h3><p>'+d.detail+'</p><div class="meta">'+[...d.req,...(d.anyOf?d.anyOf.filter(id=>r.picked.has(id)).slice(0,1):[])].map(id=>s.map.get(id).name).join(" + ")+'</div></article>').join(""):'<div class="empty">'+(s.over?"공개 가능한 디버프가 없습니다.":"✓ 공개된 디버프 없음 · 55 COST까지 안전합니다.")+'</div>';
  $("finish").disabled=!s.ids.length;$("result").innerHTML=r.result;
  $("stats").textContent="희망 조건 "+list.length+"종 · 기본 디버프 "+s.pool.filter(d=>d.req.length===1&&!d.anyOf).length+"종 · 조합 디버프 "+s.pool.filter(d=>(d.req.length>1||d.anyOf)).length+"종";
 }
