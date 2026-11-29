@@ -40,6 +40,6 @@ for(const m of ["male","female"]){
   }
  }
 }
-for(const rule of RULES.filter(d=>d.grade==="L"&&d.mode&&d.req.some(id=>EXCLUSIVE_TRAITS[d.mode].some(t=>t.id===id))))for(let seed=0;seed<100;seed++){const picked=new Set([...rule.req,"saving","retire"]);check(calculate(rule.mode,{picked,seed}).active.some(d=>d.title===rule.title),"new legendary reachable");for(const id of rule.req){const minus=new Set(picked);minus.delete(id);check(!calculate(rule.mode,{picked:minus,seed}).active.some(d=>d.title===rule.title),"legend prerequisite");}for(const id of rule.ban)check(!calculate(rule.mode,{picked:new Set([...picked,id]),seed}).active.some(d=>d.title===rule.title),"legend exclusion");}
+for(const rule of RULES.filter(d=>d.grade==="L"&&d.mode&&d.req.some(id=>EXCLUSIVE_TRAITS[d.mode].some(t=>t.id===id))))for(let seed=0;seed<100;seed++){const picked=new Set([...rule.req,"saving","retire","salary"]);check(calculate(rule.mode,{picked,seed}).active.some(d=>d.title===rule.title),"new legendary reachable");for(const id of rule.req){const minus=new Set(picked);minus.delete(id);check(!calculate(rule.mode,{picked:minus,seed}).active.some(d=>d.title===rule.title),"legend prerequisite");}for(const id of rule.ban)check(!calculate(rule.mode,{picked:new Set([...picked,id]),seed}).active.some(d=>d.title===rule.title),"legend exclusion");}
 console.log("PASS: "+count+" incremental scenarios");
 `,ctx);
