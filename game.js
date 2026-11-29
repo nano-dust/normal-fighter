@@ -1,4 +1,4 @@
-// V8.10 deterministic hybrid engine.
+// V8.11 deterministic hybrid engine.
 const BUDGET=55;
 const $=id=>document.getElementById(id);
 const hash=s=>{let h=2166136261;for(const ch of s){h^=ch.charCodeAt(0);h=Math.imul(h,16777619)}h^=h>>>16;h=Math.imul(h,0x85ebca6b);h^=h>>>13;return (h^(h>>>16))>>>0};
@@ -7,7 +7,7 @@ const fresh=()=>({picked:new Set(),seed:Math.floor(Math.random()*4294967296),fil
 let mode="male",rounds={male:fresh(),female:fresh()};
 function calculate(m,r){
  const list=TRAITS[m],map=new Map(list.map(x=>[x.id,x])),ids=[...r.picked].sort(),cost=ids.reduce((n,id)=>n+map.get(id).cost,0),over=Math.max(0,cost-BUDGET);
- const pool=RULES.filter(d=>d.req.every(id=>map.has(id))&&(!d.anyOf||d.anyOf.some(id=>map.has(id)))),active=[];
+ const pool=RULES.filter(d=>(!d.mode||d.mode===m)&&d.req.every(id=>map.has(id))&&(!d.anyOf||d.anyOf.some(id=>map.has(id)))),active=[];
  if(over){
   let running=0;
   const order=ids.slice().sort((a,b)=>hash(r.seed+":priority:"+a)-hash(r.seed+":priority:"+b)||a.localeCompare(b));
