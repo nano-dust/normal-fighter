@@ -2976,3 +2976,577 @@ const RULES=[
     "ban": []
   }
 ];
+
+// V8.17: exclusive trait debuffs and six legendary combinations.
+RULES.push(...[
+  {
+    "mode": "male",
+    "req": [
+      "beard"
+    ],
+    "title": "면도 후 접촉 금지",
+    "detail": "저녁에 수염이 까끌해지면 뽀뽀를 다음 날로 미룬다.",
+    "grade": "C",
+    "ban": []
+  },
+  {
+    "mode": "male",
+    "req": [
+      "beard"
+    ],
+    "title": "면도 시간 예약제",
+    "detail": "여행 중에도 평소 쓰던 면도 도구와 충분한 준비 시간이 필요하다.",
+    "grade": "R",
+    "ban": []
+  },
+  {
+    "mode": "male",
+    "req": [
+      "hairfull"
+    ],
+    "title": "바람 방향 수시 확인",
+    "detail": "데이트 중 바람이 불 때마다 거울을 찾아 머리를 정돈한다.",
+    "grade": "C",
+    "ban": []
+  },
+  {
+    "mode": "male",
+    "req": [
+      "hairfull"
+    ],
+    "title": "헤어스타일 변경 거부",
+    "detail": "몇 년째 같은 머리를 고수하며 여자친구가 추천한 스타일은 시도조차 하지 않는다.",
+    "grade": "R",
+    "ban": []
+  },
+  {
+    "mode": "male",
+    "req": [
+      "drive"
+    ],
+    "title": "조수석 내비게이션 금지",
+    "detail": "길을 잘 안다는 자신감 때문에 조수석에서 길 안내를 하면 오히려 헷갈린다고 한다.",
+    "grade": "C",
+    "ban": []
+  },
+  {
+    "mode": "male",
+    "req": [
+      "drive"
+    ],
+    "title": "운전 실기 감독관",
+    "detail": "여자친구가 운전대를 잡으면 주차할 때마다 실시간으로 점수를 매긴다.",
+    "grade": "R",
+    "ban": []
+  },
+  {
+    "mode": "male",
+    "req": [
+      "initiative"
+    ],
+    "title": "계획 변경 불가",
+    "detail": "맛집 웨이팅까지 계산해 둬서 산책하다 발견한 카페에 들어가기 어렵다.",
+    "grade": "C",
+    "ban": []
+  },
+  {
+    "mode": "male",
+    "req": [
+      "initiative"
+    ],
+    "title": "선택권 자동 위임",
+    "detail": "데이트를 잘 이끌어 주지만 어느 순간 상대 의견을 묻는 과정이 생략된다.",
+    "grade": "R",
+    "ban": [
+      "free"
+    ]
+  },
+  {
+    "mode": "male",
+    "req": [
+      "repair"
+    ],
+    "title": "셀프 시공 시즌제",
+    "detail": "선반을 고쳐 준다더니 공구를 사 모으며 집을 주말 작업장으로 만든다.",
+    "grade": "C",
+    "ban": []
+  },
+  {
+    "mode": "male",
+    "req": [
+      "repair"
+    ],
+    "title": "기사님 부르면 패배",
+    "detail": "전문가를 부르자는 제안을 거부하고 고장 난 물건을 몇 주씩 뜯어 놓는다.",
+    "grade": "R",
+    "ban": []
+  },
+  {
+    "mode": "male",
+    "req": [
+      "generous"
+    ],
+    "title": "감사 인사 재생 요청",
+    "detail": "계산하고 나면 맛있게 먹었다는 말과 고맙다는 말을 각각 듣고 싶어 한다.",
+    "grade": "C",
+    "ban": []
+  },
+  {
+    "mode": "male",
+    "req": [
+      "generous"
+    ],
+    "title": "결제 내역 기억력 만렙",
+    "detail": "평소에는 돈을 아끼지 않지만 싸울 때 지난 기념일에 쓴 금액까지 정확히 기억해 낸다.",
+    "grade": "R",
+    "ban": []
+  },
+  {
+    "mode": "male",
+    "req": [
+      "boundaries_mom"
+    ],
+    "title": "양가 행사 최소 운영",
+    "detail": "부모님과의 관계에 선을 긋는 데 익숙해서 상대가 가족 행사를 즐기고 싶어 해도 참석 횟수를 줄이려 한다.",
+    "grade": "C",
+    "ban": []
+  },
+  {
+    "mode": "male",
+    "req": [
+      "boundaries_mom"
+    ],
+    "title": "우리끼리 결정했습니다",
+    "detail": "부모님 간섭은 막아 주지만 정작 상대 가족과의 상의도 불필요하다고 판단한다.",
+    "grade": "R",
+    "ban": []
+  },
+  {
+    "mode": "male",
+    "req": [
+      "dress_formal"
+    ],
+    "title": "셔츠 다림질 데이트",
+    "detail": "외출 직전 셔츠 주름이 마음에 안 들면 다시 다림질하느라 출발이 늦어진다.",
+    "grade": "C",
+    "ban": []
+  },
+  {
+    "mode": "male",
+    "req": [
+      "dress_formal"
+    ],
+    "title": "격식 상시 적용",
+    "detail": "동네 산책에도 상대에게 최소한의 드레스코드를 제안한다.",
+    "grade": "R",
+    "ban": []
+  },
+  {
+    "mode": "male",
+    "req": [
+      "conflict"
+    ],
+    "title": "화해 회의 지금 시작",
+    "detail": "혼자 감정을 정리할 시간이 필요한 순간에도 당장 대화하자고 한다.",
+    "grade": "C",
+    "ban": []
+  },
+  {
+    "mode": "male",
+    "req": [
+      "conflict"
+    ],
+    "title": "화해 완료 도장",
+    "detail": "자신은 대화를 끝냈다고 생각하면 상대의 감정이 남아 있어도 이미 해결된 일로 분류한다.",
+    "grade": "R",
+    "ban": []
+  },
+  {
+    "mode": "male",
+    "req": [
+      "reliable"
+    ],
+    "title": "사랑한다는 말 품절",
+    "detail": "부탁은 척척 해결해 주는데 보고 싶다는 메시지에는 엄지 이모티콘 하나만 보낸다.",
+    "grade": "C",
+    "ban": []
+  },
+  {
+    "mode": "male",
+    "req": [
+      "reliable"
+    ],
+    "title": "해결사 강제 출동",
+    "detail": "상대가 그냥 하소연하고 싶을 때도 문제를 고쳐 주겠다고 나선다.",
+    "grade": "R",
+    "ban": []
+  },
+  {
+    "mode": "female",
+    "req": [
+      "smile"
+    ],
+    "title": "사진 속 미소 재촬영",
+    "detail": "커플 사진에서 웃는 표정이 어색하면 같은 자세로 다시 찍자고 한다.",
+    "grade": "C",
+    "ban": []
+  },
+  {
+    "mode": "female",
+    "req": [
+      "smile"
+    ],
+    "title": "웃으면 괜찮은 줄 알았지",
+    "detail": "서운해도 웃으며 넘긴 뒤 나중에 상대가 눈치채지 못했다며 아쉬워한다.",
+    "grade": "R",
+    "ban": []
+  },
+  {
+    "mode": "female",
+    "req": [
+      "shortprep"
+    ],
+    "title": "현관 앞 초고속 대기",
+    "detail": "약속 시간보다 먼저 준비를 마치고 상대가 준비하는 동안 현관에서 계속 기다린다.",
+    "grade": "C",
+    "ban": []
+  },
+  {
+    "mode": "female",
+    "req": [
+      "shortprep"
+    ],
+    "title": "준비시간 역산 압박",
+    "detail": "본인이 금방 준비하는 만큼 상대도 준비에 오래 걸릴 이유가 없다고 생각한다.",
+    "grade": "R",
+    "ban": []
+  },
+  {
+    "mode": "female",
+    "req": [
+      "casual"
+    ],
+    "title": "커플룩은 트레이닝복",
+    "detail": "분위기 좋은 카페에도 편한 옷으로 맞춰 입고 가고 싶어 한다.",
+    "grade": "C",
+    "ban": []
+  },
+  {
+    "mode": "female",
+    "req": [
+      "casual"
+    ],
+    "title": "꾸밈의 기준 불일치",
+    "detail": "상대가 특별한 날을 위해 정성껏 꾸며도 편한 차림이 더 낫다며 갈아입으라고 한다.",
+    "grade": "R",
+    "ban": []
+  },
+  {
+    "mode": "female",
+    "req": [
+      "splitdate"
+    ],
+    "title": "결제 타이밍 경쟁",
+    "detail": "둘 다 계산하려고 하다가 카운터에서 카드 두 장을 동시에 내민다.",
+    "grade": "C",
+    "ban": []
+  },
+  {
+    "mode": "female",
+    "req": [
+      "splitdate"
+    ],
+    "title": "이번 달 데이트 정산표",
+    "detail": "평소에는 먼저 계산하지만 월말에 누가 몇 번 냈는지 표로 비교한다.",
+    "grade": "R",
+    "ban": []
+  },
+  {
+    "mode": "female",
+    "req": [
+      "directwish"
+    ],
+    "title": "선물 링크 선발송",
+    "detail": "기념일 한 달 전부터 상품 링크를 보내서 서프라이즈의 여지가 없다.",
+    "grade": "C",
+    "ban": []
+  },
+  {
+    "mode": "female",
+    "req": [
+      "directwish"
+    ],
+    "title": "장바구니 업데이트",
+    "detail": "선물 후보를 수시로 바꿔 이미 주문한 상대가 난처해진다.",
+    "grade": "R",
+    "ban": []
+  },
+  {
+    "mode": "female",
+    "req": [
+      "inlaws"
+    ],
+    "title": "명절 일정 최소화",
+    "detail": "양가 방문 시간을 똑같이 줄이자고 해서 가족 모임을 즐기는 상대와 의견이 갈린다.",
+    "grade": "C",
+    "ban": []
+  },
+  {
+    "mode": "female",
+    "req": [
+      "inlaws"
+    ],
+    "title": "가족 행사 사전 협약",
+    "detail": "시댁 간섭은 싫지만 상대가 혼자 부모님을 뵙는 일정까지 공동 일정표에 넣고 협의하려 한다.",
+    "grade": "R",
+    "ban": []
+  },
+  {
+    "mode": "female",
+    "req": [
+      "dateplan"
+    ],
+    "title": "주말 일정 선점",
+    "detail": "가고 싶은 팝업과 전시를 한꺼번에 예약해 상대가 쉴 틈이 없다.",
+    "grade": "C",
+    "ban": []
+  },
+  {
+    "mode": "female",
+    "req": [
+      "dateplan"
+    ],
+    "title": "내가 찾았으니 네가 예약해",
+    "detail": "데이트 장소를 먼저 찾지만 실제 예약과 이동 계획은 남자친구에게 전부 넘긴다.",
+    "grade": "R",
+    "ban": []
+  },
+  {
+    "mode": "female",
+    "req": [
+      "no_compare"
+    ],
+    "title": "유행하는 커플 이벤트 불참",
+    "detail": "남들이 다 한다는 이유로 기념일 이벤트를 권하면 굳이 따라 할 필요가 없다고 한다.",
+    "grade": "C",
+    "ban": []
+  },
+  {
+    "mode": "female",
+    "req": [
+      "no_compare"
+    ],
+    "title": "우리만의 기준 고정",
+    "detail": "다른 커플과 비교하지 않는 대신 둘만의 기존 약속을 바꾸는 것에도 완고하다.",
+    "grade": "R",
+    "ban": []
+  },
+  {
+    "mode": "female",
+    "req": [
+      "respect_hobby"
+    ],
+    "title": "취미 설명 스킵",
+    "detail": "게임이나 수집을 존중하지만 설명이 길어지면 응원만 하고 내용을 듣지는 않는다.",
+    "grade": "C",
+    "ban": []
+  },
+  {
+    "mode": "female",
+    "req": [
+      "respect_hobby"
+    ],
+    "title": "취미 시간 별거",
+    "detail": "서로의 취미는 존중하자며 함께 보내기로 한 주말도 각자 일정으로 나누려 한다.",
+    "grade": "R",
+    "ban": []
+  },
+  {
+    "mode": "female",
+    "req": [
+      "photo"
+    ],
+    "title": "남친 포즈 디렉팅",
+    "detail": "사진 찍어 줄 때 턱 각도와 손 위치를 계속 수정해 결국 자연스러운 표정이 사라진다.",
+    "grade": "C",
+    "ban": []
+  },
+  {
+    "mode": "female",
+    "req": [
+      "photo"
+    ],
+    "title": "여행 사진 납품일",
+    "detail": "여행에서 찍은 커플 사진을 정리할 때 상대에게도 셀렉과 보정을 숙제로 맡긴다.",
+    "grade": "R",
+    "ban": []
+  },
+  {
+    "mode": "male",
+    "req": [
+      "initiative",
+      "generous",
+      "looks"
+    ],
+    "title": "연애 프로듀서 전속 계약",
+    "detail": "데이트 비용도 내고 모든 일정을 준비해 주지만, 본인이 연출한 이상적인 커플 이미지에 맞지 않으면 상대의 옷차림과 인간관계까지 수정하려 한다.",
+    "grade": "L",
+    "ban": [
+      "free"
+    ]
+  },
+  {
+    "mode": "male",
+    "req": [
+      "boundaries_mom",
+      "reliable",
+      "house"
+    ],
+    "title": "우리 집의 유일한 결정권자",
+    "detail": "부모님 간섭을 완벽히 막아 주고 집안 문제도 모두 해결한다. 대신 주거·재산·가족 관련 결정을 배우자와 상의 없이 내리는 것이 가장이라고 생각한다.",
+    "grade": "L",
+    "ban": [
+      "free"
+    ]
+  },
+  {
+    "mode": "male",
+    "req": [
+      "conflict",
+      "generous",
+      "salary"
+    ],
+    "title": "화해 비용 청구서",
+    "detail": "갈등마다 먼저 대화하고 선물과 식사로 화해하지만, 헤어지자는 말을 듣자 그동안 쓴 돈과 선물의 반환을 요구한다.",
+    "grade": "L",
+    "ban": []
+  },
+  {
+    "mode": "female",
+    "req": [
+      "splitdate",
+      "no_compare",
+      "looks"
+    ],
+    "title": "커플 만족도 비공개 계약",
+    "detail": "비용도 먼저 내고 남들과 비교하지 않지만, 둘만의 엄격한 평가표를 만들어 만족도가 떨어지는 달마다 이별 여부를 통보한다.",
+    "grade": "L",
+    "ban": []
+  },
+  {
+    "mode": "female",
+    "req": [
+      "directwish",
+      "dateplan",
+      "looks"
+    ],
+    "title": "남친 역할 외주 계약",
+    "detail": "데이트와 선물을 미리 구체적으로 제안해 주지만, 상대가 자발적으로 준비한 것은 전부 반려하고 본인이 정한 애정 표현만 인정한다.",
+    "grade": "L",
+    "ban": [
+      "free"
+    ]
+  },
+  {
+    "mode": "female",
+    "req": [
+      "inlaws",
+      "respect_hobby",
+      "house"
+    ],
+    "title": "부부 생활 분리 운영 약관",
+    "detail": "시댁과 취미에 간섭하지 않는 대신 신혼집에서도 공간과 생활비를 완전히 분리하고, 함께 보내는 시간마저 사전 승인제로 운영한다.",
+    "grade": "L",
+    "ban": []
+  },
+  {
+    "mode": "male",
+    "req": [
+      "drive",
+      "initiative"
+    ],
+    "title": "조수석은 관람석",
+    "detail": "운전도 일정도 알아서 해 주지만 즉흥적으로 경로를 바꾸자는 제안은 전부 기각한다.",
+    "grade": "R",
+    "ban": [
+      "free"
+    ]
+  },
+  {
+    "mode": "male",
+    "req": [
+      "repair",
+      "house"
+    ],
+    "title": "신혼집 공사 중",
+    "detail": "본인 집의 수리를 직접 하다 보니 신혼집 입주 이후에도 방 하나가 몇 달째 공사 현장이다.",
+    "grade": "R",
+    "ban": []
+  },
+  {
+    "mode": "male",
+    "req": [
+      "dress_formal",
+      "fashion"
+    ],
+    "title": "커플 하객룩 상시 적용",
+    "detail": "둘이 만나는 날에는 동네 식당도 결혼식 하객처럼 차려입기를 기대한다.",
+    "grade": "C",
+    "ban": []
+  },
+  {
+    "mode": "male",
+    "req": [
+      "hairfull",
+      "skin"
+    ],
+    "title": "데이트 전 거울 점검",
+    "detail": "헤어와 피부 상태를 확인하느라 외출 직전에 준비 시간을 다시 요청한다.",
+    "grade": "C",
+    "ban": []
+  },
+  {
+    "mode": "female",
+    "req": [
+      "smile",
+      "photo"
+    ],
+    "title": "셀카 감독판",
+    "detail": "예쁘게 웃는 순간을 찾느라 커플 사진을 수십 장 찍고 상대가 마음에 드는 컷은 모두 탈락한다.",
+    "grade": "C",
+    "ban": []
+  },
+  {
+    "mode": "female",
+    "req": [
+      "shortprep",
+      "casual"
+    ],
+    "title": "드레스코드 생략",
+    "detail": "근사한 저녁을 예약해도 평소 편한 차림 그대로 가자고 한다.",
+    "grade": "C",
+    "ban": []
+  },
+  {
+    "mode": "female",
+    "req": [
+      "splitdate",
+      "money"
+    ],
+    "title": "데이트 비용 회계감사",
+    "detail": "각자 낸 돈은 물론 주차비와 쿠폰 할인분까지 정산한다.",
+    "grade": "R",
+    "ban": []
+  },
+  {
+    "mode": "female",
+    "req": [
+      "respect_hobby",
+      "game"
+    ],
+    "title": "주말 길드 동시 접속",
+    "detail": "서로 게임을 존중하느라 주말 데이트도 각자 모니터 앞에서 끝난다.",
+    "grade": "C",
+    "ban": []
+  }
+]);

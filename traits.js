@@ -152,3 +152,152 @@ const KARMA_WEIGHTS={
   }
 };
 for(const [m,list] of Object.entries(TRAITS))for(const trait of list)trait.cost=KARMA_WEIGHTS[m][trait.id];
+
+// V8.17: mode-exclusive expansion.
+const EXCLUSIVE_TRAITS={
+  "male": [
+    {
+      "id": "beard",
+      "name": "깔끔한 면도",
+      "cost": 6,
+      "cat": "외모",
+      "group": ""
+    },
+    {
+      "id": "hairfull",
+      "name": "풍성한 머리숱",
+      "cost": 12,
+      "cat": "외모",
+      "group": ""
+    },
+    {
+      "id": "drive",
+      "name": "운전 잘함",
+      "cost": 10,
+      "cat": "생활",
+      "group": ""
+    },
+    {
+      "id": "initiative",
+      "name": "데이트 리드 잘함",
+      "cost": 13,
+      "cat": "관계",
+      "group": ""
+    },
+    {
+      "id": "repair",
+      "name": "집안 수리 잘함",
+      "cost": 8,
+      "cat": "생활",
+      "group": ""
+    },
+    {
+      "id": "generous",
+      "name": "데이트 비용에 너그러움",
+      "cost": 14,
+      "cat": "경제",
+      "group": ""
+    },
+    {
+      "id": "boundaries_mom",
+      "name": "부모님에게 휘둘리지 않음",
+      "cost": 13,
+      "cat": "가족",
+      "group": ""
+    },
+    {
+      "id": "dress_formal",
+      "name": "정장이 잘 어울림",
+      "cost": 10,
+      "cat": "외모",
+      "group": ""
+    },
+    {
+      "id": "conflict",
+      "name": "갈등 때 먼저 대화함",
+      "cost": 10,
+      "cat": "관계",
+      "group": ""
+    },
+    {
+      "id": "reliable",
+      "name": "말보다 행동으로 보여줌",
+      "cost": 11,
+      "cat": "성격",
+      "group": ""
+    }
+  ],
+  "female": [
+    {
+      "id": "smile",
+      "name": "웃는 모습이 예쁨",
+      "cost": 12,
+      "cat": "외모",
+      "group": ""
+    },
+    {
+      "id": "shortprep",
+      "name": "데이트 준비가 빠름",
+      "cost": 7,
+      "cat": "생활",
+      "group": ""
+    },
+    {
+      "id": "casual",
+      "name": "편한 옷도 잘 어울림",
+      "cost": 11,
+      "cat": "외모",
+      "group": ""
+    },
+    {
+      "id": "splitdate",
+      "name": "데이트 비용도 먼저 냄",
+      "cost": 11,
+      "cat": "경제",
+      "group": ""
+    },
+    {
+      "id": "directwish",
+      "name": "원하는 선물을 직접 말함",
+      "cost": 8,
+      "cat": "관계",
+      "group": ""
+    },
+    {
+      "id": "inlaws",
+      "name": "시댁과 적당한 거리 유지",
+      "cost": 10,
+      "cat": "가족",
+      "group": ""
+    },
+    {
+      "id": "dateplan",
+      "name": "먼저 데이트 제안함",
+      "cost": 10,
+      "cat": "관계",
+      "group": ""
+    },
+    {
+      "id": "no_compare",
+      "name": "다른 커플과 비교 안 함",
+      "cost": 11,
+      "cat": "성격",
+      "group": ""
+    },
+    {
+      "id": "respect_hobby",
+      "name": "남친 취미 존중",
+      "cost": 11,
+      "cat": "관계",
+      "group": ""
+    },
+    {
+      "id": "photo",
+      "name": "사진 잘 찍어 줌",
+      "cost": 8,
+      "cat": "생활",
+      "group": ""
+    }
+  ]
+};
+for(const [m,list] of Object.entries(EXCLUSIVE_TRAITS)){TRAITS[m].push(...list);for(const trait of list)KARMA_WEIGHTS[m][trait.id]=trait.cost;}
